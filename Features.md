@@ -1,6 +1,6 @@
 ### Better estructure and organized code
 
-### Live turn on/off
+### Live turn on/off of process
 
 ### Order of execution
 
