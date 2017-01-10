@@ -1,0 +1,1 @@
+Pending, this will be the mandatory specifications every developer should follow when creating functionalities and triggers. Stay tuned.
