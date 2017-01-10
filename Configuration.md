@@ -76,3 +76,6 @@ triggerContext.setFailed();
 ...
 //more code
 ```java 
+
+##### DependsOnError
+Represents the name of a process. It works exactly the opposite of DependsOnSuccess.
