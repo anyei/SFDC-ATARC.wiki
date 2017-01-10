@@ -38,7 +38,8 @@ public class HelperClass4 implements AsyncTriggerArc.IAsyncTriggerArc {
 
 
 ##### ApexHelperClassName 
-Name of the helper class with the functionality (code) that will be executed by ATARC from within the specified trigger. This apex class must exist in the org and it must implement the interface AsyncTriggerArc.IAsyncTriggerArc. (this is what we call the process as you can think of this as a unit of work). 
+Name of the helper class with the functionality (code) that will be executed by ATARC from within the specified trigger. This apex class must exist in the org and it must implement the interface AsyncTriggerArc.IAsyncTriggerArc. (this is what we call the process as you can think of this as a unit of work). You can specify an inner class as well as long as they are **public**, for example: MyFirstClass.MySecondCalculator 
+MySecondCalculator would be a public class defined within MyFirstClass.
 
 ##### SObject
 The name of the SObject related to the apex trigger specified. ATARC use this along with the apex trigger name and the event to determine to run the process.
