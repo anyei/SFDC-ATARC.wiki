@@ -4,10 +4,12 @@ The custom setting AsyncTriggerArqSettings is a key player in the overall archit
 
 Each field in the custom setting is tight to a particular ATARC feature and plays a role (except the "Description" field, it is just to provide a brief description of the process/apex class).
 
+And for the sake of the following reference, "process" or "the process" is an entry in this custom setting object.
+
 So the following table gives you an idea of how this custom setting looks with records:
 
 
-| name | ApexHelperClassName | SObject | ApexTriggerName | Event | IsActive | isAsync | Order | breakIfError | DependsOn |
+| name | ApexHelperClassName | SObject | ApexTriggerName | Event | IsActive | isAsync | Order | breakIfError | DependsOnSuccess |
 |---------------------------|---------------------|-------------|--------------------------|--------------|----------|---------|-------|--------------|-----------|
 | NameChanger1.0 | NameChanger | Opportunity | OpportunityBeforeTrigger | BeforeInsert | true | false | 1 | true |  |
 | WinProbabilityCalc | ProCalculator | Opportunity | OpportunityBeforeTrigger | BeforeInsert | true | false | 2 | false |  |
@@ -53,3 +55,24 @@ BeforeInsert
 BeforeUpdate
 BeforeDelete
 
+##### isActive
+Checkbox/boolean switch to turn on/off. If true ATARC will take the process into consideration to run, otherwise it will not even be evaluated.
+
+##### isAsync
+Checkbox/boolean switch to turn on/off. If true ATARC will run the specified apex class as a queueable using a queuable wrapper, now, according to the **ATARC BIBLE** there are little few scenarios where you will run the specified apex class with this set to true from within a **before** trigger, so please keep in mind it is very important thing that all the pieces are in the correct place in order to get the max out of your transactions. This is a powerful feature which used wisely it could help to reduce a lot of stress from your org.
+
+##### Order
+Numeric field representing the order for the process when multiple process are hooked with the same combination of sObjectName/apexTriggerName/Event. This gives you real control of what goes first and what's next.
+
+##### breakIfError 
+Checkbox/boolean switch to turn on/off. If true, if an apex code exception occurs within the specified apex class ATARC will let that exception to break the execution of the current transaction. If false, ATARC will not let the exception breaks the current transation's execution.
+
+##### DependsOnSuccess 
+Represents the name of a process that must run successfully before the current process for the current process to run. If an exception occurs within the specified apex class for the give process, ATARC will flag that process with a "Failed" status, process with a "Failed" status means they didn't run successfully. Also, if no apex code exception happens but the process wants to flag itself with status "Failed" the method **setFailed** from the triggerContext parameter allows it to do it hence it means if other process has it listed in DependsOn it will not run .
+```java 
+//code here
+...
+triggerContext.setFailed();
+...
+//more code
+```java 
