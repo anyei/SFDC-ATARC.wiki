@@ -2,7 +2,7 @@
 
 The custom setting AsyncTriggerArqSettings is a key player in the overall architecture of ATARC as is the source from where the engine will get the trigger subscriptions or better said what process will run on which trigger at what particular event. In other words, you need this to define a process to run. 
 
-Each field in the custom setting is tight to a particular ATARC feature and plays a role (except the "Description" field, it is just to provide a brief description of the process/apex class).
+Each field in the custom setting is tied to a particular ATARC feature and plays a role (except the "Description" field, it is just to provide a brief description of the process/apex class).
 
 And for the sake of the following reference, "process" or "the process" is an entry in this custom setting object.
 
@@ -80,3 +80,6 @@ triggerContext.setFailed();
 
 ##### DependsOnFailure
 Represents the name of a process. It works exactly the opposite of DependsOnSuccess.
+
+##### Description
+Text field, for general purpose usage. Recommended to give a brief description to each process so that its easy to understand what they do.
