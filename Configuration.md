@@ -76,7 +76,7 @@ Represents the name of a process that must run successfully before the current p
 triggerContext.setFailed();
 ...
 //more code
-```java 
+``` 
 
 ##### DependsOnFailure
 Represents the name of a process. It works exactly the opposite of DependsOnSuccess.
