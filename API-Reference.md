@@ -1,6 +1,7 @@
 #API Reference
 
 ## AsyncTriggerArc 
+***
 
 This apex class is the core of the framework. It is the responsible of getting the list of processes to run, ordering, managing the execution dependency and everything related to the framework.
 
