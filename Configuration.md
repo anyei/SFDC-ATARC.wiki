@@ -79,7 +79,7 @@ triggerContext.setFailed();
 ``` 
 
 ##### DependsOnFailure
-Represents the name of a process. It works exactly the opposite of DependsOnSuccess.
+Represents the name of a process that **must not** run successfully before the current process for the current process to run. It works exactly the opposite of DependsOnSuccess.
 
 ##### Description
 Text field, for general purpose usage. Recommended to give a brief description to each process so that its easy to understand what they do.
