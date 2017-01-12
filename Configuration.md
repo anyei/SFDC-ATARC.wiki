@@ -8,12 +8,11 @@ And for the sake of the following reference, "process" or "the process" is an en
 
 So the following table gives you an idea of how this custom setting looks with records:
 
-
-| name | ApexHelperClassName | SObject | ApexTriggerName | Event | IsActive | isAsync | Order | breakIfError | DependsOnSuccess |
-|---------------------------|---------------------|-------------|--------------------------|--------------|----------|---------|-------|--------------|-----------|
-| NameChanger1.0 | NameChanger | Opportunity | OpportunityBeforeTrigger | BeforeInsert | true | false | 1 | true |  |
-| WinProbabilityCalc | ProCalculator | Opportunity | OpportunityBeforeTrigger | BeforeInsert | true | false | 2 | false |  |
-| ComplexNotificationCenter | ComplexNotifyier | Opportunity | OpportunityAfterTrigger | AfterInsert | true | false | 1 | true |  |
+| name                      	| ApexHelperClassName 	| SObject     	| ApexTriggerName          	| Event        	| IsActive 	| isAsync 	| Order 	| breakIfError 	| DependsOnSuccess 	| DependsOnFailure 	|
+|---------------------------	|---------------------	|-------------	|--------------------------	|--------------	|----------	|---------	|-------	|--------------	|------------------	|------------------	|
+| NameChanger1.0            	| NameChanger         	| Opportunity 	| OpportunityBeforeTrigger 	| BeforeInsert 	| true     	| false   	| 1     	| true         	|                  	|                  	|
+| WinProbabilityCalc        	| ProCalculator       	| Opportunity 	| OpportunityBeforeTrigger 	| BeforeInsert 	| true     	| false   	| 2     	| false        	| NameChanger1.0   	|                  	|
+| ComplexNotificationCenter 	| ComplexNotifyier    	| Opportunity 	| OpportunityAfterTrigger  	| AfterInsert  	| true     	| false   	| 1     	| true         	|                  	|                  	|
 
 
 #### Custom Settings Fields Reference
