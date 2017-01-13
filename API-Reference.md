@@ -90,3 +90,16 @@ This is a very important class. This apex class is passed by the ATARC engine to
 | getCurrentProcessName 	|                                                                            	| string  	| Returns the name of the current process that actually executed the apex class ( atarc process ).                                                                  	|
 | getProcessStatus      	| processName, string, this is the name of a process from the custom setting 	| string  	| Returns the status of a given process. The possible return values are Executed, Failed or null. If the process has not been called yet, the return value is null. 	|
 | setFailed             	|                                                                            	| void    	| Set the current processes status as Failed.                                                                                                                       	|
+
+### Public Instance Properties
+| Name     	| DataType         	| Description                                                                                                                      	|   	|
+|----------	|------------------	|----------------------------------------------------------------------------------------------------------------------------------	|---	|
+| IsBefore 	| boolean          	| True if it runs within a trigger attached to a before event.                                                                     	|   	|
+| IsAfter  	| boolean          	| True if it runs from within a trigger attached to an after event                                                                 	|   	|
+| IsInsert 	| boolean          	| True if it runs from within a trigger attached to a insert event                                                                 	|   	|
+| IsUpdate 	| boolean          	| True if it runs from within a trigger attached to an update event.                                                               	|   	|
+| IsDelete 	| Boolean          	| True if it runs from within a trigger attached to a delete event.                                                                	|   	|
+| newList  	| List<SObject>    	| Similar to trigger.new.  It contains a list of records which are the initiators of the DML that fired the trigger events.        	|   	|
+| newMap   	| Map<Id, SObject> 	| Similar to trigger.newmap, It contains a map of records which are the initiators of the DML that fired the triggers events.      	|   	|
+| oldList  	| List<SObject>    	| Similar to trigger.old.,It contains a list of records which are the previous state of the records within the newList property.   	|   	|
+| oldMap   	| Map<Id,SObject>  	| Similar to trigger.oldmap.,It contains a list of records which are the previous state of the records within the newMap property. 	|   	|
