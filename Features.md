@@ -21,6 +21,8 @@ Each apex class implementing the interface AsyncTriggerArc.IAsyncTriggerArc can 
 
 Yes, besides process order, we can specify that if process A didn't executed successfully process B cannot be executed, how do you like that? :D
 
+Or even further, doing the exact opposite. Process A ran successfully we can specify that process B cannot be executed.
+
 ### Passing data between processes
 
 Yes, you are reading correct. In the old days where you had all the logic inside a trigger, if you do specific process producing an output you could use that output further in the trigger logic. Not only you could pass outputs between processes (Process A returns an output and process B use it) for synchronous operations but also you can do it for async (queueble) operations.
@@ -29,3 +31,7 @@ Yes, you are reading correct. In the old days where you had all the logic inside
 SO far, the default is only a single execution for every process/trigger etc within the same DML transaction. If by any chance an apex class insert/update/delete records causing the same processes to run one more time, they will not be executed.
 
 Not sure if in the future we want this to have an api method so that we expand the recursion to n loops. I dont think this is necessary actually but if someone says it is actually needed i'll expose an api for this.
+
+### Bypass API
+
+It contains several methods so that not only we bypass by trigger name, it can bypass by process name, by event name and even by object name. It also has a global bypass which will stop every upcoming process to be executed.
