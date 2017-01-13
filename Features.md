@@ -1,15 +1,31 @@
 ### Better estructure and organized code
 
-### Live turn on/off of process
+By isolating specific business logic or processes within helpers it helps in many aspects, easy to maintain, easy to identify what the helper does, easy to identify where is the respective code for specific process.
+ 
+### Real time turn on/off of process
+
+This is a time saver feature. By making possible to activate or deactivate specific process in real time it makes the business analyst happy, it makes the administrators happy it makes the development team happy as there is no code deployment involved, taking away a process is faster and also saved the precious time for developers and dev ops guys to have to deal with "removing" or even "comenting" specific parts of code from production.
 
 ### Order of execution
 
+The control of knowing what code executes first, visually, it is a big deal when it comes to having a big organization with a lot of process implemented. Further more, if you could change that order on runtime that is awesome. I'm not saying we always change the logical order of execution for processes, but if ever come to happen you actually need this, it is available here.
+ 
 ### Catch code exceptions
+The door is open in the code, yet not implemented, the possibility of a centralized code bug catcher is there. Each atarc process execution is actually controlled so that if it throw an exception it's trapped and we could do whatever we want with it.
 
 ### Processes in Async mode
 
+Each apex class implementing the interface AsyncTriggerArc.IAsyncTriggerArc can use the ATARC "Async" mode, which is nothing more than a queuable execution. This is very powerful also, besides allowing switch beween async or synchronous in runtime, apex asynchronous governor limits a a little bit bigger than regular transaction's governor limits hence we may expand what we can do with this.
+  
 ### Process execution dependency
+
+Yes, besides process order, we can specify that if process A didn't executed successfully process B cannot be executed, how do you like that? :D
 
 ### Passing data between processes
 
+Yes, you are reading correct. In the old days where you had all the logic inside a trigger, if you do specific process producing an output you could use that output further in the trigger logic. Not only you could pass outputs between processes (Process A returns an output and process B use it) for synchronous operations but also you can do it for async (queueble) operations.
+
 ### Control over transaction running twice or more.
+SO far, the default is only a single execution for every process/trigger etc within the same DML transaction. If by any chance an apex class insert/update/delete records causing the same processes to run one more time, they will not be executed.
+
+Not sure if in the future we want this to have an api method so that we expand the recursion to n loops. I dont think this is necessary actually but if someone says it is actually needed i'll expose an api for this.
