@@ -7,10 +7,39 @@ This apex class is the core of the framework. It is the responsible of getting t
 
 ### Public Constructors
 
-new AsyncTriggerArc(string sObjectName, string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
+AsyncTriggerArc(string sObjectName, string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
 
+```java
+AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity','OpportunityAfterTrigger',
+                                             trigger.isBefore, 
+                                              trigger.isAfter, 
+                                              trigger.isInsert, 
+                                              trigger.isUpdate, 
+                                              trigger.isDelete,
+                                              trigger.new,
+                                              trigger.old,
+                                              trigger.newmap, 
+                                              trigger.oldmap);
+    
+   
+```
 
-new AsyncTriggerArc(string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
+AsyncTriggerArc(string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
+
+```java
+AsyncTriggerArc atarc = new AsyncTriggerArc('OpportunityAfterTrigger',
+                                             trigger.isBefore, 
+                                              trigger.isAfter, 
+                                              trigger.isInsert, 
+                                              trigger.isUpdate, 
+                                              trigger.isDelete,
+                                              trigger.new,
+                                              trigger.old,
+                                              trigger.newmap, 
+                                              trigger.oldmap);
+    
+   
+```
 
 ### Public Instance Methods
 
@@ -30,6 +59,7 @@ new AsyncTriggerArc(string triggerName, boolean isBefore, boolean isAfter, boole
 
 
 ## AsyncTriggerArcProcessInfo
+***
 
 An instance of this class holds information about specific process. Calling the AsyncTriggerArc.getProcessesExecutionInformation() will return a map where the key is a process name and the value is an instance of this class.
 
@@ -39,9 +69,24 @@ An instance of this class holds information about specific process. Calling the 
 ...
 ```
 
-### Public Properties
+### Public Instance Properties
 | Name        	| DataType 	| Description                                                  	|
 |-------------	|----------	|--------------------------------------------------------------	|
 | status      	| string   	| The status of the process, possible values: Executed, Failed 	|
 | processTime 	| decimal  	| The time in milliseconds the process took to finish.         	|
 |             	|          	|                                                              	|
+
+
+## AsyncTriggerArcContext
+***
+
+This is a very important class. This apex class is passed by the ATARC engine to the **execute** method of the apex class implementing the interface IAsyncTriggerArc. It contains most of the context variables you can see in the standard **trigger** variable within a transaction.
+
+### Public Instance Methods
+
+| Name                  	| Parameters                                                                 	| Returns 	| Description                                                                                                                                                       	|
+|-----------------------	|----------------------------------------------------------------------------	|---------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| getProcessData        	| processName, string, this is the name of a process from the custom setting 	| object  	| This method let's you get the output of a process. The output is actually the value returned from the **execute** method of the interface IAsyncTriggerArc.       	|
+| getCurrentProcessName 	|                                                                            	| string  	| Returns the name of the current process that actually executed the apex class ( atarc process ).                                                                  	|
+| getProcessStatus      	| processName, string, this is the name of a process from the custom setting 	| string  	| Returns the status of a given process. The possible return values are Executed, Failed or null. If the process has not been called yet, the return value is null. 	|
+| setFailed             	|                                                                            	| void    	| Set the current processes status as Failed.                                                                                                                       	|
