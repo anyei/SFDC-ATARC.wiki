@@ -28,3 +28,20 @@ new AsyncTriggerArc(string triggerName, boolean isBefore, boolean isAfter, boole
 | **removeEventSkip**                  	| eventName, string, this is the name of an event from a custom setting.          	| AsyncTriggerArc 	| Clears the bypass for a specific trigger event.                                                                                                                          	|
 
 
+
+## AsyncTriggerArcProcessInfo
+
+An instance of this class holds information about specific process. Calling the AsyncTriggerArc.getProcessesExecutionInformation() will return a map where the key is a process name and the value is an instance of this class.
+
+```java
+...
+ Map<string, AsyncTriggerArc.AsyncAsyncTriggerArcProcessInfo> processesInfo = AsyncTriggerArc.getProcessesExecutionInformation();
+...
+```
+
+### Public Properties
+| Name        	| DataType 	| Description                                                  	|
+|-------------	|----------	|--------------------------------------------------------------	|
+| status      	| string   	| The status of the process, possible values: Executed, Failed 	|
+| processTime 	| decimal  	| The time in milliseconds the process took to finish.         	|
+|             	|          	|                                                              	|
