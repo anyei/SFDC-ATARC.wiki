@@ -54,6 +54,7 @@ AfterDelete
 BeforeInsert
 BeforeUpdate
 BeforeDelete
+BeforeUndelete
 
 ##### isActive
 Checkbox/boolean switch to turn on/off. If true ATARC will take the process into consideration to run, otherwise it will not even be evaluated.
