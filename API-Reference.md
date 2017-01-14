@@ -50,10 +50,16 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('OpportunityAfterTrigger',
 
 ### Public Static Variables
 
-|Name|DataType|Description|
+| Name                             	| DataType                                                                      	| Description                                                                                                                                                              	|
+|----------------------------------	|---------------------------------------------------------------------------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 |PROCESS_EXECUTED|string|Constant value representing an atarc process status of "Executed"|
 |PROCESS_FAILED|string|Constant value representing an atarc process status of "Failed"|
-|globalSkip|boolean|Use this if you want to skip all the processes at once from within a transaction. If true, no injections from within the custom setting will be evaluated and everything will be skipped. Think of this as a global bypass.|
+|globalSkip|boolean|Use this if you want to skip all the processes at once from within a transaction. If true, no injections from within the custom setting will be evaluated and everything will be skipped. Think of this as a global bypass. 
+```java
+AsyncTriggerArc.globalSkip = true;
+//any trigger running after this will not run atarc processes
+```
+|
 
 ### Public Instance Methods
 
