@@ -119,7 +119,8 @@ This is a very important class. This apex class is passed by the ATARC engine to
 interface
 ***
 
-This interface is very important. Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. It only contains a simple method to implement, **execute**.
+This interface is very important. Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. It only contains a simple method to implement, **execute**. 
+**If any constructor is defined, the class must have at least one parameterless, no constructor defined is also acceptable.**
 
 ```java
 public class NameChanger implements AsyncTriggerArc.IAsyncTriggerArc {
