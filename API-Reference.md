@@ -9,7 +9,7 @@ This apex class is the core of the framework. It is the responsible of getting t
 
 ### Public Constructors
 
-AsyncTriggerArc(string sObjectName, string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
+AsyncTriggerArc(string sObjectName, string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, boolean isUndelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
 
 ```java
 AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity','OpportunityAfterTrigger',
@@ -18,6 +18,7 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity','OpportunityAfterTrigg
                                               trigger.isInsert, 
                                               trigger.isUpdate, 
                                               trigger.isDelete,
+                                              trigger.isUndelete,
                                               trigger.new,
                                               trigger.old,
                                               trigger.newmap, 
@@ -26,7 +27,7 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity','OpportunityAfterTrigg
    
 ```
 
-AsyncTriggerArc(string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
+AsyncTriggerArc(string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, boolean isUndelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
 
 ```java
 AsyncTriggerArc atarc = new AsyncTriggerArc('OpportunityAfterTrigger',
@@ -35,6 +36,7 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('OpportunityAfterTrigger',
                                               trigger.isInsert, 
                                               trigger.isUpdate, 
                                               trigger.isDelete,
+                                              trigger.isUndelete,
                                               trigger.new,
                                               trigger.old,
                                               trigger.newmap, 
@@ -103,6 +105,7 @@ This is a very important class. This apex class is passed by the ATARC engine to
 | IsInsert 	| boolean          	| True if it runs from within a trigger attached to a insert event                                                                 	|   	|
 | IsUpdate 	| boolean          	| True if it runs from within a trigger attached to an update event.                                                               	|   	|
 | IsDelete 	| Boolean          	| True if it runs from within a trigger attached to a delete event.                                                                	|   	|
+| IsUnDelete 	| Boolean          	| True if it runs from within a trigger attached to a undelete event.                                                                	|   	|
 | newList  	| List<SObject>    	| Similar to trigger.new.  It contains a list of records which are the initiators of the DML that fired the trigger events.        	|   	|
 | newMap   	| Map<Id, SObject> 	| Similar to trigger.newmap, It contains a map of records which are the initiators of the DML that fired the triggers events.      	|   	|
 | oldList  	| List<SObject>    	| Similar to trigger.old.,It contains a list of records which are the previous state of the records within the newList property.   	|   	|
