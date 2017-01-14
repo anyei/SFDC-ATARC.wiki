@@ -2,7 +2,7 @@
 
 ## Simple Class Diagram
 
-![simple diagram](https://drive.google.com/file/d/0B0kLSLIlI5GrSVFoNEp1MHlwRTA/view?usp=sharing)
+<iframe src="https://drive.google.com/file/d/0B0kLSLIlI5GrSVFoNEp1MHlwRTA/preview" width="640" height="480"></iframe>
 
 ## AsyncTriggerArc 
 class
