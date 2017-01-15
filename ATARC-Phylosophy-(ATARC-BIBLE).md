@@ -2,5 +2,21 @@
 
 The following are the rules which are an extension of apex best practices in order to get the best in a transaction performance and optimization.
 
-A big organization with many business units asking and submitting requests and enchancements may push developers wanting to do a good job in the back end to put a lot of spaghetti code ( I don't want to point out fingers when i see a bad implementation because i understand business is fast pace moving and wants results in lighting frame time hence reducing assessment and even development time and a good solution takes some time to develop. ).
-By having a good framework (in this case featuring ATARC) along with mindset and or a set of rules to follow when developing a solution within salesforce 
+A big organization with many business units asking and submitting requests and enhancements may push developers wanting to do a good job in the back end to put a lot of spaghetti code ( I don't want to point out fingers when i see a bad implementation because i understand business is fast pace moving and wants results in lighting frame time hence reducing assessment and even development time and a good solution takes some time to develop ).
+
+By having a trigger framework flexible enough where the business logic is 100% isolated from the trigger implementation (in this case featuring ATARC) along with mindset and a set of rules to follow to assure the architecture that when developing a solution within salesforce which requires code developers will stick to best practices, is a good starting point so that developers focus more on the business logic itself as the framework is already built.
+
+The following is a list of rules developers should follow:
+
+### 1- Before Triggers
+
+#### DON'T
+*DML statements (insert, update, delete)
+*Http Callouts
+
+#### DO
+*Record validations (addError calls)
+*Assign values to Record's field.
+
+
+### 2- After Triggers
