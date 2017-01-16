@@ -11,12 +11,25 @@ The following is a list of rules developers should follow:
 ### 1- Before Triggers
 
 #### DON'T
-*DML statements (insert, update, delete)
-*Http Callouts
+* DML Statements (insert, update, delete)
+* Http Callouts
+* Chatter Posts
+* Email Notifications
 
 #### DO
-*Record validations (addError calls)
-*Assign values to Record's field.
+* Record validations (addError calls)
+* Assign value to a record's field.
 
 
 ### 2- After Triggers
+
+#### DON'T 
+* Record validations (add error calls, actually they wont work if "async" feature is set using atarc framework)
+
+#### DO
+* DML Statements (insert, update, delete)
+* Http callouts
+* Chatter post
+* Email notifications
+
+### 3- 
