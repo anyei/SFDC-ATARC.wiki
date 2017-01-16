@@ -1,6 +1,6 @@
 # ATARC Bible
 
-The following are the rules which are an extension of apex best practices in order to get the best in a transaction performance and optimization.
+The following are the rules which are an extension of apex best practices (https://developer.salesforce.com/page/Apex_Code_Best_Practices) in order to max optimize a transaction hence a better performance.
 
 A big organization with many business units asking and submitting requests and enhancements may push developers wanting to do a good job in the back end to put a lot of spaghetti code ( I don't want to point out fingers when i see a bad implementation because i understand business is fast pace moving and wants results in lighting frame time hence reducing assessment and even development time and a good solution takes some time to develop ).
 
@@ -24,7 +24,8 @@ The following is a list of rules developers should follow:
 ### 2- After Triggers
 
 #### DON'T 
-* Record validations (add error calls, actually they wont work if "async" feature is set using atarc framework)
+* Record validations (add error calls, actually they wont work if "async" feature is set using atarc framework, "async" feature is not set they will work, but the ideal is that processes attached to "before" events handle the validations).
+
 
 #### DO
 * DML Statements (insert, update, delete)
