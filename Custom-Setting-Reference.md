@@ -83,6 +83,18 @@ Represents the name of a process that **must not** run successfully before the c
 Text field, for general purpose usage. Recommended to give a brief description to each process so that its easy to understand what they do.
 
 
+##### Category
+Text field, to group several processes. Specially used with the bypass api, when a group of processes with the same category can be bypassed. 
+
+```java 
+//code here
+...
+triggerContext.bypass('category','category1');
+...
+//more code
+``` 
+
+
 ##### Debug
 Checkbox/Boolean switch to turn on/off. If true, the method debug of the trigger context parameter will print the given message into the debug log. If false, this method won't do anything. This is very helpful as provides capability of making debug messages silent for specific processes when debugging.
 
