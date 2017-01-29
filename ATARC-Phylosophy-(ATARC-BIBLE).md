@@ -11,7 +11,9 @@ The following is a list of rules developers should follow:
 ### 1- Before Triggers
 
 #### DON'T
+
 * DML Statements (insert, update, delete)
+* Submit approval process
 * Http Callouts
 * Chatter Posts
 * Email Notifications
@@ -28,11 +30,11 @@ The following is a list of rules developers should follow:
 
 
 #### DO
-* Record validation not using "async" feature
-* Programmatically submitting approvals not using "async" feature.
-* DML Statements (insert, update, delete)
-* Http callouts
-* Chatter post
-* Email notifications
+* Record validation only when not using "async" feature
+* Submit approval process only when not using "async" feature.
+* DML Statements (insert, update, delete) "async" feature.
+* Http callouts "async" feature.
+* Chatter post "async" feature.
+* Email notifications using "async" feature.
 
-### 3- 
+
