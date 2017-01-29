@@ -28,6 +28,8 @@ The following is a list of rules developers should follow:
 
 
 #### DO
+* Record validation not using "async" feature
+* Programmatically submitting approvals not using "async" feature.
 * DML Statements (insert, update, delete)
 * Http callouts
 * Chatter post
