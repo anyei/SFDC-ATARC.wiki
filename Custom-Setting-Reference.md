@@ -8,12 +8,11 @@ And for the sake of the following reference, "process" or "the process" is an en
 
 So the following table gives you an idea of how this custom setting looks with records:
 
-| name                      	| ApexHelperClassName 	| SObject     	| ApexTriggerName          	| Event        	| IsActive 	| isAsync 	| Order 	| breakIfError 	| DependsOnSuccess 	| DependsOnFailure 	|
-|---------------------------	|---------------------	|-------------	|--------------------------	|--------------	|----------	|---------	|-------	|--------------	|------------------	|------------------	|
-| NameChanger1.0            	| NameChanger         	| Opportunity 	| OpportunityBeforeTrigger 	| BeforeInsert 	| true     	| false   	| 1     	| true         	|                  	|                  	|
-| WinProbabilityCalc        	| ProCalculator       	| Opportunity 	| OpportunityBeforeTrigger 	| BeforeInsert 	| true     	| false   	| 2     	| false        	| NameChanger1.0   	|                  	|
-| ComplexNotificationCenter 	| ComplexNotifyier    	| Opportunity 	| OpportunityAfterTrigger  	| AfterInsert  	| true     	| false   	| 1     	| true         	|                  	|                  	|
-
+| Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnError | Debug | DebugLevel | breakIfError |
+|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|
+| NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        |
+| WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        |
+| ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsrt   | true     | true    | 1     |                  |                | true  | DEBUG      | false        |
 
 #### Custom Settings Fields Reference
 
@@ -43,18 +42,16 @@ MySecondCalculator would be a public class defined within MyFirstClass.
 ##### SObject
 The name of the SObject related to the apex trigger specified. ATARC use this along with the apex trigger name and the event to determine to run the process.
 
-##### ApexTriggerName 
-The name of the apex trigger. ATARC use this along with the sobject name and the event to determine to run the process.
-
 ##### Event 
 A value represents the trigger event the process will run on. The possible options are the following (**cannot combine them**):
 AfterInsert
 AfterUpdate
 AfterDelete
+AfterUndelete
 BeforeInsert
 BeforeUpdate
 BeforeDelete
-BeforeUndelete
+
 
 ##### isActive
 Checkbox/boolean switch to turn on/off. If true ATARC will take the process into consideration to run, otherwise it will not even be evaluated.
@@ -81,5 +78,30 @@ triggerContext.setFailed();
 ##### DependsOnFailure
 Represents the name of a process that **must not** run successfully before the current process for the current process to run. It works exactly the opposite of DependsOnSuccess.
 
+
 ##### Description
 Text field, for general purpose usage. Recommended to give a brief description to each process so that its easy to understand what they do.
+
+
+##### Debug
+Checkbox/Boolean switch to turn on/off. If true, the method debug of the trigger context parameter will print the given message into the debug log. If false, this method won't do anything. This is very helpful as provides capability of making debug messages silent for specific processes when debugging.
+
+```java 
+//code here
+...
+triggerContext.debug('Debugging some code');
+...
+//more code
+``` 
+
+
+##### debugLevel
+Text field. If **Debug** is set to true, this field will tell the system the level of debug. The possible options are the following:
+NONE
+ERROR
+WARN
+INFO
+DEBUG
+FINE
+FINER
+FINEST
