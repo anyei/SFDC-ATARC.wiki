@@ -1,4 +1,4 @@
-### Custom Setting AsyncTriggerArqSettings
+### Custom Setting ATARC Process Settings
 
 The custom setting AsyncTriggerArqSettings is a key player in the overall architecture of ATARC as is the source from where the engine will get the trigger subscriptions or better said what process will run on which trigger at what particular event. In other words, you need this to define a process to run. 
 
@@ -77,6 +77,13 @@ triggerContext.setFailed();
 
 ##### DependsOnFailure
 Represents the name of a process that **must not** run successfully before the current process for the current process to run. It works exactly the opposite of DependsOnSuccess.
+
+
+##### Pattern
+Text field. Represents the usage of the FEA pattern steps, all this does is to tell the engine what method to execute from the interface **AsyncTriggerArc.IAsyncTriggerArc**. The possible options are the following which can be combined using a pipe (ie. FILTER|EXECUTE|ACTION): 
+FILTER
+EXECUTE
+ACTION
 
 
 ##### Description
