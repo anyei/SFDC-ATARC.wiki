@@ -1,6 +1,8 @@
-### Custom Setting ATARC Process Settings
+# Custom Setting Reference
 
-The custom setting AsyncTriggerArqSettings is a key player in the overall architecture of ATARC as is the source from where the engine will get the trigger subscriptions or better said what process will run on which trigger at what particular event. In other words, you need this to define a process to run. 
+## Custom Setting ATARC Process Settings
+
+The custom setting **ATARC Process Settings** is a key player in the overall architecture of ATARC as is the source from where the engine will get the trigger subscriptions or better said what process will run on which trigger at what particular event. In other words, you need this to define a process to run. One record in this custom settings represents a process/class to run. 
 
 Each field in the custom setting is tied to a particular ATARC feature and plays a role (except the "Description" field, it is just to provide a brief description of the process/apex class).
 
@@ -8,11 +10,11 @@ And for the sake of the following reference, "process" or "the process" is an en
 
 So the following table gives you an idea of how this custom setting looks with records:
 
-| Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnError | Debug | DebugLevel | breakIfError |
-|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|
-| NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        |
-| WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        |
-| ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsrt   | true     | true    | 1     |                  |                | true  | DEBUG      | false        |
+| Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnError | Debug | DebugLevel | breakIfError | pattern |
+|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|---------|
+| NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        | EXECUTE |
+| WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        | EXECUTE |
+| ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsrt   | true     | true    | 1     |                  |                | true  | DEBUG      | false        | EXECUTE |
 
 #### Custom Settings Fields Reference
 
@@ -124,3 +126,13 @@ DEBUG
 FINE
 FINER
 FINEST
+
+----
+
+## ATARC Object Mode Settings
+
+ATARC Engine supports two ways of how all the processes are executed according to the order of them. The first one is something called **QUEUE_SYNCHRONOUS_PRIORITY** which is the engine's default. It means the engine will try run all the processes without the "Async" flag checked first regardless if you are from a before or after event. The second way is called **QUEUE_RESPECT_ORDER** which means the engine will respect the exact order of execution for the processes. This is supported by object. The custom setting **ATARC Object Mode Settings** is where you set this.
+
+##### name
+
+Text field. This is the name of the object where you want to set the processing mode. It can be the api name of a standard or custom object.
