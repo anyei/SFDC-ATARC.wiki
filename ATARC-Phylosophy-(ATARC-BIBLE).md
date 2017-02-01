@@ -38,7 +38,10 @@ The following is a list of general rules developers should follow:
 * Email notifications using "async" feature.
 
 
-# ATARC BEST PRACTICES
+# ATARC IMPLEMENTATION BEST PRACTICES
+
+
+### Triggers
 
 * One trigger per object is enough. The trigger should be attached to all the events:
 
@@ -64,13 +67,16 @@ trigger ATARCOpportunityTrigger on Opportunity (before insert, before update, be
 ```
 
 * If more than one trigger, do not attach two triggers to the same event
+
+
+### Atarc Processes
 * Atarc Process (apex class implementing the AsyncTriggerArc.IAsyncTriggerArc interface) should be focus on a single responsability.
 
-* Always use atarc's trigger context variable in order to access the records being processed and more triggers variable.
+* Use atarc's trigger context variable in order to access the records being processed and more triggers variable.
 
-* Always use atarc's trigger context **debug** method to print to the debug log.
+* Use atarc's trigger context **debug** method to print to the debug log.
 
-* Always call **setFailed** method if the result of the atarc process is not the expected within the **execute** method.
+* Call **setFailed** method if the result of the atarc process is not the expected within the **execute** method.
 
 ```java
 public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTriggerArc {
