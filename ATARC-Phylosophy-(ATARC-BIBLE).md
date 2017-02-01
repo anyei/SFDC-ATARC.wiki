@@ -1,4 +1,4 @@
-# ATARC Bible
+# ATARC BIBLE
 
 The following are the rules which are an extension of apex best practices (https://developer.salesforce.com/page/Apex_Code_Best_Practices) in order to max optimize a transaction hence a better performance.
 
@@ -6,9 +6,9 @@ A big organization with many business units asking and submitting requests and e
 
 By having a trigger framework flexible enough where the business logic is 100% isolated from the trigger implementation (in this case featuring ATARC) along with mindset and a set of rules to follow to assure the architecture that when developing a solution within salesforce which requires code developers will stick to best practices, is a good starting point so that developers focus more on the business logic itself as the framework is already built.
 
-The following is a list of rules developers should follow:
+The following is a list of general rules developers should follow:
 
-### 1- Before Triggers
+### 1- Before Events 
 
 #### DON'T
 
@@ -23,7 +23,7 @@ The following is a list of rules developers should follow:
 * Assign value to a record's field.
 
 
-### 2- After Triggers
+### 2- After Events
 
 #### DON'T 
 * Record validations (add error calls, actually they wont work if "async" feature is set using atarc framework, "async" feature is not set they will work, but the ideal is that processes attached to "before" events handle the validations).
@@ -36,5 +36,78 @@ The following is a list of rules developers should follow:
 * Http callouts "async" feature.
 * Chatter post "async" feature.
 * Email notifications using "async" feature.
+
+
+# ATARC BEST PRACTICES
+
+* One trigger per object is enough. The trigger should be attached to all the events:
+
+```java
+
+trigger ATARCOpportunityTrigger on Opportunity (before insert, before update, before delete, after insert, after update, after delete, after undelete) {
+    
+    AsyncTriggerArc atarc = new AsyncTriggerArc(
+                                             trigger.isBefore, 
+                                              trigger.isAfter, 
+                                              trigger.isInsert, 
+                                              trigger.isUpdate, 
+                                              trigger.isDelete,
+                                              trigger.isUndelete,
+                                              trigger.new,
+                                              trigger.old,
+                                              trigger.newmap, 
+                                              trigger.oldmap);
+    
+    atarc.start();
+
+}
+```
+
+* If more than one trigger, do not attach two triggers to the same event
+* Atarc Process (apex class implementing the AsyncTriggerArc.IAsyncTriggerArc interface) should be focus on a single responsability.
+
+* Always use atarc's trigger context variable in order to access the records being processed and more triggers variable.
+
+* Always use atarc's trigger context **debug** method to print to the debug log.
+
+* Always call **setFailed** method if the result of the atarc process is not the expected within the **execute** method.
+
+```java
+public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTriggerArc {
+    
+    Set<id> oppties = new Set<id>();
+
+    public void filter(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+      Opportunity oldR = (Opportunity)oldRecord;
+      Opportunity newR = (Opportunity)newRecord;
+
+      //called one time per each record
+      if(oldR.stageName != newR.StageName)
+          oppties.add(newR.Id);
+    }
+    
+    public object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
+    {  
+       if(oppties.size() <= 0){
+          //allways do this if the operation will not give the correct result.
+          triggerContext.setFailed();
+        }  
+        
+       return null;
+        
+    }
+    
+    public void action(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+      //called one time per each record
+    }
+
+}
+```
+
+
+
+
+
+
 
 
