@@ -136,6 +136,8 @@ Text field. If **Debug** is set to true, this field will tell the system the lev
 
 ATARC Engine supports two ways to run atarc processes (apex classes) according to the order of them, you can set what way to go in this custom setting. The custom setting **ATARC Object Mode Settings** is where you set this.
 
+#### Custom Settings Fields Reference
+
 ##### name
 
 Text field. This is the name of the object where you want to set the processing mode. It can be the api name of a standard or custom object.
