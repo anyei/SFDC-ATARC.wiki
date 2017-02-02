@@ -133,8 +133,18 @@ FINEST
 
 ## ATARC Object Mode Settings
 
-ATARC Engine supports two ways of how all the processes are executed according to the order of them. The first one is something called **QUEUE_SYNCHRONOUS_PRIORITY** which is the engine's default. It means the engine will try run all the processes without the "Async" flag checked first regardless if you are from a before or after event. The second way is called **QUEUE_RESPECT_ORDER** which means the engine will respect the exact order of execution for the processes. This is supported by object. The custom setting **ATARC Object Mode Settings** is where you set this.
+ATARC Engine supports two ways to run atarc processes (apex classes) according to the order of them, you can set what way to go in this custom setting. The custom setting **ATARC Object Mode Settings** is where you set this.
 
 ##### name
 
 Text field. This is the name of the object where you want to set the processing mode. It can be the api name of a standard or custom object.
+
+##### Processing Mode
+
+Text field. This tells the system what is the way to go when running the atarc processes (apex classes). The possible options are:
+
+QUEUE_SYNCHRONOUS_PRIORITY 
+QUEUE_RESPECT_ORDER
+
+The first one is something called **QUEUE_SYNCHRONOUS_PRIORITY** which is the engine's default. It means that the engine will try to run all the processes without the "Async" flag checked first regardless if you are from a before or after event (but still maintaining their order). The second way is called **QUEUE_RESPECT_ORDER** which means the engine will respect the exact order of execution for the processes. 
+If no records are found in this custom setting, the system go with the first way.
