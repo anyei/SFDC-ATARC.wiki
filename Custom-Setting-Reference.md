@@ -46,13 +46,14 @@ The name of the SObject related to the apex trigger specified. ATARC use this al
 
 ##### Event 
 A value represents the trigger event the process will run on. The possible options are the following (**cannot combine them**):
-AfterInsert
-AfterUpdate
-AfterDelete
-AfterUndelete
-BeforeInsert
-BeforeUpdate
-BeforeDelete
+* BeforeInsert
+* BeforeUpdate
+* BeforeDelete
+* AfterInsert
+* AfterUpdate
+* AfterDelete
+* AfterUndelete
+
 
 
 ##### isActive
@@ -83,9 +84,9 @@ Represents the name of a process that **must not** run successfully before the c
 
 ##### Pattern
 Text field. Represents the usage of the FEA pattern steps, all this does is to tell the engine what method to execute from either interfaces **AsyncTriggerArc.IAsyncTriggerArc** or **AsyncTriggerArc.IAsyncTriggerArcFEA**. The possible options are the following which can be combined using a pipe (ie. FILTER|EXECUTE|ACTION): 
-FILTER
-EXECUTE
-ACTION
+* FILTER
+* EXECUTE
+* ACTION
 
 The interface  **AsyncTriggerArc.IAsyncTriggerArc** only supports the option "EXECUTE" while the interface **AsyncTriggerArc.IAsyncTriggerArcFEA** supports the three options and they can be combined like this FILTER|ACTION|EXECUTE.
 
@@ -120,14 +121,14 @@ triggerContext.debug('Debugging some code');
 
 ##### debugLevel
 Text field. If **Debug** is set to true, this field will tell the system the level of debug. The possible options are the following:
-NONE
-ERROR
-WARN
-INFO
-DEBUG
-FINE
-FINER
-FINEST
+* NONE
+* ERROR
+* WARN
+* INFO
+* DEBUG
+* FINE
+* FINER
+* FINEST
 
 ----
 
@@ -143,8 +144,8 @@ Text field. This is the name of the object where you want to set the processing 
 
 Text field. This tells the system what is the way to go when running the atarc processes (apex classes). The possible options are:
 
-QUEUE_SYNCHRONOUS_PRIORITY 
-QUEUE_RESPECT_ORDER
+* QUEUE_SYNCHRONOUS_PRIORITY 
+* QUEUE_RESPECT_ORDER
 
 The first one is something called **QUEUE_SYNCHRONOUS_PRIORITY** which is the engine's default. It means that the engine will try to run all the processes without the "Async" flag checked first regardless if you are from a before or after event (but still maintaining their order). The second way is called **QUEUE_RESPECT_ORDER** which means the engine will respect the exact order of execution for the processes. 
 If no records are found in this custom setting, the system go with the first way.
