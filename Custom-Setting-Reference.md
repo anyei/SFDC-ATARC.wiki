@@ -82,10 +82,12 @@ Represents the name of a process that **must not** run successfully before the c
 
 
 ##### Pattern
-Text field. Represents the usage of the FEA pattern steps, all this does is to tell the engine what method to execute from the interface **AsyncTriggerArc.IAsyncTriggerArc**. The possible options are the following which can be combined using a pipe (ie. FILTER|EXECUTE|ACTION): 
+Text field. Represents the usage of the FEA pattern steps, all this does is to tell the engine what method to execute from either interfaces **AsyncTriggerArc.IAsyncTriggerArc** or **AsyncTriggerArc.IAsyncTriggerArcFEA**. The possible options are the following which can be combined using a pipe (ie. FILTER|EXECUTE|ACTION): 
 FILTER
 EXECUTE
 ACTION
+
+The interface  **AsyncTriggerArc.IAsyncTriggerArc** only supports the option "EXECUTE" while the interface **AsyncTriggerArc.IAsyncTriggerArcFEA** supports the three options and they can be combined like this FILTER|ACTION|EXECUTE.
 
 
 ##### Description
