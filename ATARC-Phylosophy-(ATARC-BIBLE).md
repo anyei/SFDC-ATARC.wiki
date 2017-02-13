@@ -74,7 +74,39 @@ trigger ATARCOpportunityTrigger on Opportunity (before insert, before update, be
 
 * Use atarc's trigger context variable in order to access the records being processed and more triggers variable.
 
-* Use atarc's trigger context **debug** method to print to the debug log.
+* Use atarc's trigger context **debug** method to print to the debug log. 
+
+```java
+public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTriggerArcFEA {
+    
+    Set<id> oppties = new Set<id>();
+
+    public void filter(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+      Opportunity oldR = (Opportunity)oldRecord;
+      Opportunity newR = (Opportunity)newRecord;
+
+      //called one time per each record
+      if(oldR.stageName != newR.StageName)
+          oppties.add(newR.Id);
+    }
+    
+    public object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
+    {  
+       
+         //this is printed to the log if "debug" is checked for the current process
+          triggerContext.debug('Total amout of opportunities meeting the criteria ' + oppties.size());
+        
+       return null;
+        
+    }
+    
+    public void action(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+      //called one time per each record
+    }
+
+}
+```
+
 
 * Call **setFailed** method if the result of the atarc process is not the expected within the **execute** method.
 
