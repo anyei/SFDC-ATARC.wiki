@@ -6,7 +6,7 @@ A helper apex class is a unit of work with a single process responsibility.
  
 ### Real time turn on/off of process
 
-This is a time saver feature. By making possible to activate or deactivate specific process (apex class) in real time it makes the business analyst happy as the immediate need of shutting down some specific functionality can happen within a minute technically, it makes the administrators happy as they will play a role in this (ideally they will be the ones turning the functionality off by editing the custom setting record), it makes the development team happy as there is no code deployment involved and taking away a process of updating the code saved the precious time for developers and dev ops guys to have to deal with "removing" or even "comenting" specific parts of code in helpers or even triggers from production.
+This is a time saver feature. By making possible to activate or deactivate specific process (apex class) in real time it makes the business analyst happy as the immediate need of shutting down some specific functionality can happen within a minute technically, it makes the administrators happy as they will play a role in this (ideally they will be the ones turning the functionality off by editing the custom setting record), it makes the development team happy as there is no code deployment involved and taking away a process of updating the code saved the precious time for developers and dev ops guys to have to deal with "removing" or even "commenting" specific parts of code in helpers or even triggers from production.
 
 ### Order of execution
 
@@ -17,7 +17,7 @@ The door is open in the code, yet not implemented, the possibility of a centrali
 
 ### Processes in Async mode
 
-Each apex class implementing the interface AsyncTriggerArc.IAsyncTriggerArc or AsyncTriggerArc.IAsyncTriggerArcFEA  can use the ATARC "Async" mode, which is nothing more than a queuable execution. This is very powerful also, besides allowing switch beween async or synchronous in runtime, apex asynchronous governor limits a a little bit bigger than regular transaction's governor limits hence we may expand what we can do with this.
+Each apex class implementing the interface AsyncTriggerArc.IAsyncTriggerArc or AsyncTriggerArc.IAsyncTriggerArcFEA  can use the ATARC "Async" mode, which is nothing more than a queuable execution. This is very powerful also, besides allowing switch between async or synchronous in runtime, apex asynchronous governor limits a a little bit bigger than regular transaction's governor limits hence we may expand what we can do with this.
   
 ### Process execution dependency
 
