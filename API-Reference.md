@@ -12,10 +12,11 @@ This apex class is the core of the framework. It is the responsible of getting t
 
 ### Public Constructors
 
-AsyncTriggerArc(string sObjectName, string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, boolean isUndelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
+
+AsyncTriggerArc(boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, boolean isUndelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
 
 ```java
-AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity','OpportunityAfterTrigger',
+AsyncTriggerArc atarc = new AsyncTriggerArc(
                                              trigger.isBefore, 
                                               trigger.isAfter, 
                                               trigger.isInsert, 
@@ -26,14 +27,14 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity','OpportunityAfterTrigg
                                               trigger.old,
                                               trigger.newmap, 
                                               trigger.oldmap);
-    
-   
+
 ```
 
-AsyncTriggerArc(string triggerName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, boolean isUndelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
+
+AsyncTriggerArc(string sObjectName, boolean isBefore, boolean isAfter, boolean isInsert, boolean isUpdate, boolean isDelete, boolean isUndelete, List<SOBject> newList, List<SObject> oldList,Map<Id, SObject> newMap, Map<id,SObject> oldMap)
 
 ```java
-AsyncTriggerArc atarc = new AsyncTriggerArc('OpportunityAfterTrigger',
+AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity',
                                              trigger.isBefore, 
                                               trigger.isAfter, 
                                               trigger.isInsert, 
@@ -62,7 +63,13 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('OpportunityAfterTrigger',
 |----------------------------------	|---------------------------------------------------------------------------------	|-----------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | **Start**                            	|                                                                                 	| void            	| Starts the atarc engine. Must call from within a trigger.                                                                                                                	|
 | **getProcessesExecutionInformation** 	|                                                                                 	| Map\<string, AsyncTriggerArc.AsyncAsyncTriggerArcProcessInfo\>                	| Returns a map where the key is the process name and the value is an instance of the type AsyncTriggerArc.AsyncTriggerArcProcessInfo. It provides information of the status of a process. 	|
-| **AddProcessSkip**                   	| processName, string, this is the name of a process from the custom setting.     	| AsyncTriggerArc 	| Adds a bypass for a specific process.                                                                                                                                    	|
+| **bypass**                   	| skipType, string, This value represents the type of skip we want to do. The accepted list of values is the following. 
+* category
+* object
+* event
+* process
+
+skipValue, this is the value respective to the skipType you choose. For instance if you want to skip specific process then skipValue sholud be the name of the process defined in the custom settings.     	| AsyncTriggerArc 	| Adds a bypass for a specific category or object, or event or process.                                                                                                                                    	|
 | **AddSObjectSkip**                   	| SObjectName, string, this is the name of a SObject from the custom setting.     	| AsyncTriggerArc 	| Adds a bypass for a specific SObject.                                                                                                                                    	|
 | **AddTriggerSkip**                   	| apexTriggerName, string, this is the name of a trigger from the custom setting. 	| AsyncTriggerArc 	| Adds a bypass for a specific trigger.                                                                                                                                    	|
 | **AddEventSkip**                     	| eventName, string, this is the name of an event from the custom setting.        	| AsyncTriggerArc 	| Adds a bypass for a specific trigger event.                                                                                                                              	|
