@@ -68,6 +68,13 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity',
 | **clearBypass**                   	| **skipType**, string, This value represents the type of skip we want to clear. The accepted list of values is the following: category, object, event, process. **skipValue**, this is the value respective to the skipType you choose to clear.     	| AsyncTriggerArc 	| Clears a bypass for a specific skip type.                                                                                                                                    	|
 
 
+
+### Public Static Methods
+
+| Name                             	| Parameters                                                                      	| Returns         	| Description                                                                                                                                                              	|
+|----------------------------------	|---------------------------------------------------------------------------------	|-----------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| **globalDebug**                            	| msg, object. Represents a value to print in the debug                                                                                	| void            	| This will allow to print to the debug log any value. If you are running in the atarc context, it will inherit the debug mode from process being executed. If you call this from within a helper class it should work the same as if you were calling the **debug** method from the **triggerContext** variable.                                                                                                                	|
+
 ## AsyncTriggerArc.AsyncTriggerArcProcessInfo
 class
 ***
