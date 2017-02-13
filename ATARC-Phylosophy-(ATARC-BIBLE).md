@@ -70,7 +70,7 @@ trigger ATARCOpportunityTrigger on Opportunity (before insert, before update, be
 
 
 ### Atarc Processes
-* Atarc Process (apex class implementing the AsyncTriggerArc.IAsyncTriggerArc interface) should be focus on a single responsability.
+* Atarc Process (apex class implementing the AsyncTriggerArc.IAsyncTriggerArcFEA or AsyncTriggerArc.IAsyncTriggerArc  interface) should be focus on a single responsability.
 
 * Use atarc's trigger context variable in order to access the records being processed and more triggers variable.
 
@@ -79,7 +79,7 @@ trigger ATARCOpportunityTrigger on Opportunity (before insert, before update, be
 * Call **setFailed** method if the result of the atarc process is not the expected within the **execute** method.
 
 ```java
-public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTriggerArc {
+public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTriggerArcFEA {
     
     Set<id> oppties = new Set<id>();
 
