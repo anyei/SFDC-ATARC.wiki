@@ -129,8 +129,8 @@ This is a very important class. This apex class is passed by the ATARC engine to
 interface
 ***
 
-This interface is very important. Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. It only contains a simple method to implement, **execute**. 
-**If any constructor is defined, the class must have at least one parameterless, no constructor defined is also acceptable.**
+Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. It only contains a simple method to implement, **execute**. 
+**If any constructor is defined, the class must have at least one parameter less, no constructor defined is also acceptable.**
 
 ```java
 public class NameChanger implements AsyncTriggerArc.IAsyncTriggerArc {
@@ -152,3 +152,51 @@ public class NameChanger implements AsyncTriggerArc.IAsyncTriggerArc {
 ```
 
 The engine will provide an instance of **AsyncTriggerArc.AsyncTriggerArcContext** so that the developer use it as it was working from within a trigger.
+
+
+## AsyncTriggerArc.IAsyncTriggerArcFEA
+interface
+***
+
+Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. This one contains three methods, **filter**, **execute** and **action**. This is actually following the FEA pattern.
+ 
+**If any constructor is defined, the class must have at least one parameter less, no constructor defined is also acceptable.**
+
+```java
+public class OpportunityValidatorProcess implements AsyncTriggerArc.IAsyncTriggerArcFEA {
+
+    set<id> filteredOpportunities = new set<id>();
+    set<id> opptiesShouldAddError = new set<id>();
+
+    public void filter(sObject newRecord, sObject oldRecord, AsyncTriggerArcContext triggerContext){
+         Opportunity newOppty = (Opportunity) newRecord;
+         Opportunity oldRecord = (Opportunity) oldRecord;
+         
+         if(newOppty.stageName != oldOppty.stageName)
+            filteredOpportunities.add(newOppty.id);
+    }
+
+    public object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
+    {  
+         if(filteredOpportunities.size() > 0){
+
+          //do something with the opportunities filtered in the action method
+           opptiesShouldAddError  = ExampleHelper.getOpptiesToError(filteredOpportunities);
+         }
+           
+
+        return null;
+
+    }
+
+   public void action(sObject newRecord, sObject oldRecord, AsyncTriggerArcContext triggerContext){
+         Opportunity newOppty = (Opportunity) newRecord;
+         Opportunity oldRecord = (Opportunity) oldRecord;
+         
+         if(newOppty.stageName != oldOppty.stageName && opptiesShouldAddError.contains(newOPpty.Id))
+            newOppty.addError('This oppty should not be created');
+    }
+
+}
+```
+
