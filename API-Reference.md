@@ -130,7 +130,7 @@ interface
 ***
 
 Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. It only contains a simple method to implement, **execute**. 
-**If any constructor is defined, the class must have at least one parameter less, no constructor defined is also acceptable.**
+**If any constructor is defined, the class must have at least one parameter less constructor, no constructor defined is also acceptable.**
 
 ```java
 public class NameChanger implements AsyncTriggerArc.IAsyncTriggerArc {
@@ -160,7 +160,7 @@ interface
 
 Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. This one contains three methods, **filter**, **execute** and **action**. This is actually following the FEA pattern.
  
-**If any constructor is defined, the class must have at least one parameter less, no constructor defined is also acceptable.**
+**If any constructor is defined, the class must have at least one parameter less constructor, no constructor defined is also acceptable.**
 
 ```java
 public class OpportunityValidatorProcess implements AsyncTriggerArc.IAsyncTriggerArcFEA {
