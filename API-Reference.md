@@ -2,7 +2,7 @@
 
 ## Apex Classes Diagram
 
-![API Diagram](http://owncloud.tecroco.com/owncloud/index.php/s/B8xlRxa4qoeKdV3/download)
+
 
 ## AsyncTriggerArc 
 class
