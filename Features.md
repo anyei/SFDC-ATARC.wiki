@@ -17,7 +17,7 @@ The door is open in the code, yet not implemented, the possibility of a centrali
 
 ### Processes in Async mode
 
-Each apex class implementing the interface AsyncTriggerArc.IAsyncTriggerArc or AsyncTriggerArc.IAsyncTriggerArcFEA  can use the ATARC "Async" mode, which is nothing more than a queuable execution. This is very powerful also, besides allowing switch between async or synchronous in runtime, apex asynchronous governor limits a a little bit bigger than regular transaction's governor limits hence we may expand what we can do with this.
+Each apex class extending the base class AsyncTriggerArc.AsyncTriggerArcProcessBase or AsyncTriggerArc.AsyncTriggerArcFEAProcessBase  can use the ATARC "Async" mode, which is nothing more than a queuable execution. This is very powerful also, besides allowing switch between async or synchronous in runtime, apex asynchronous governor limits a a little bit bigger than regular transaction's governor limits hence we may expand what we can do with this.
   
 ### Process execution dependency
 
@@ -36,4 +36,4 @@ Not sure if in the future we want this to have an api method so that we expand t
 
 ### Bypass API
 
-An api process is available to bypass by category, object, event, or even the process name. A global bypass flag is available also to prevent all the processes from being executed.
+An api is available to bypass by category, object, event, or even the process name. A global bypass flag is available also to prevent all the processes from being executed.
