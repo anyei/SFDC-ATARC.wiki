@@ -99,13 +99,13 @@ An instance of this class holds information about specific process. Calling the 
 class
 ***
 
-This is a very important class. This apex class is passed by the ATARC engine to the **execute** method of the apex class implementing the interface IAsyncTriggerArc. It contains most of the context variables you can see in the standard **trigger** variable within a transaction.
+This is a very important class. An instance of this apex class is passed by the ATARC engine to the **execute** method of the apex class extending the base class AsyncTriggerArc.AsyncTriggerArcProcessBase or to the filter, action or execute methods of an apex class extending the base class AsyncTriggerArc.AsyncTriggerArcFEAProcessBase. It contains most of the context variables you can see in the standard **trigger** variable within a transaction.
 
 ### Public Instance Methods
 
 | Name                  	| Parameters                                                                 	| Returns 	| Description                                                                                                                                                       	|
 |-----------------------	|----------------------------------------------------------------------------	|---------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| getProcessData        	| processName, string, this is the name of a process from the custom setting 	| object  	| This method let's you get the output of a process. The output is actually the value returned from the **execute** method of the interface AsyncTriggerArc.IAsyncTriggerArc. One can pass data from a process to another by leveraging this method.       	|
+| getProcessData        	| processName, string, this is the name of a process from the custom setting 	| object  	| This method let's you get the output of a process. The output is actually the value returned from the **execute** method of the base class AsyncTriggerArc.AsyncTriggerArcProcessBase or AsyncTriggerArc.AsyncTriggerArcFEAProcessBase. One can pass data from a process to another by leveraging this method.       	|
 | getCurrentProcessName 	|                                                                            	| string  	| Returns the name of the current process that actually executed the apex class ( atarc process ).                                                                  	|
 | getProcessStatus      	| processName, string, this is the name of a process from the custom setting 	| string  	| Returns the status of a given process. The possible return values are Executed, Failed or null. If the process has not been called yet, the return value is null. 	|
 | setFailed             	|                                                                            	| void    	| Set the current processes status as Failed.                                                                                                                       	|
@@ -125,18 +125,18 @@ This is a very important class. This apex class is passed by the ATARC engine to
 | oldMap   	| Map<Id,SObject>  	| Similar to trigger.oldmap.,It contains a list of records which are the previous state of the records within the newMap property. 	|   	|
 
 
-## AsyncTriggerArc.IAsyncTriggerArc
-interface
+## AsyncTriggerArc.AsyncTriggerArcProcessBase
+abstract class
 ***
 
-Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. It only contains a simple method to implement, **execute**. 
+Any class extending this abstract class will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. It only contains a simple method to override, **execute**. 
 **If any constructor is defined, the class must have at least one parameter less constructor, no constructor defined is also acceptable.**
 
 ```java
-public class NameChanger implements AsyncTriggerArc.IAsyncTriggerArc {
+public class NameChanger extends AsyncTriggerArc.AsyncTriggerArcProcessBase {
 
 
-    public object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
+    protected override object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
     {  
         List<Opportunity> ops = (List<Opportunity>)triggerContext.newList;
 
@@ -154,21 +154,21 @@ public class NameChanger implements AsyncTriggerArc.IAsyncTriggerArc {
 The engine will provide an instance of **AsyncTriggerArc.AsyncTriggerArcContext** so that the developer use it as it was working from within a trigger.
 
 
-## AsyncTriggerArc.IAsyncTriggerArcFEA
-interface
+## AsyncTriggerArc.AsyncTriggerArcFEAProcessBase
+abstract class
 ***
 
-Any class implementing this interface will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. This one contains three methods, **filter**, **execute** and **action**. This is actually following the FEA pattern.
+Any class extending this abstract class will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. This one contains three methods, **filter**, **execute** and **action**. This is actually following the FEA pattern.
  
 **If any constructor is defined, the class must have at least one parameter less constructor, no constructor defined is also acceptable.**
 
 ```java
-public class OpportunityValidatorProcess implements AsyncTriggerArc.IAsyncTriggerArcFEA {
+public class OpportunityValidatorProcess extends AsyncTriggerArc.AsyncTriggerArcFEAProcessBase {
 
     set<id> filteredOpportunities = new set<id>();
     set<id> opptiesShouldAddError = new set<id>();
 
-    public void filter(sObject newRecord, sObject oldRecord, AsyncTriggerArcContext triggerContext){
+    protected override void filter(sObject newRecord, sObject oldRecord, AsyncTriggerArcContext triggerContext){
          Opportunity newOppty = (Opportunity) newRecord;
          Opportunity oldRecord = (Opportunity) oldRecord;
          
@@ -176,7 +176,7 @@ public class OpportunityValidatorProcess implements AsyncTriggerArc.IAsyncTrigge
             filteredOpportunities.add(newOppty.id);
     }
 
-    public object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
+    protected override object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
     {  
          if(filteredOpportunities.size() > 0){
 
@@ -189,7 +189,7 @@ public class OpportunityValidatorProcess implements AsyncTriggerArc.IAsyncTrigge
 
     }
 
-   public void action(sObject newRecord, sObject oldRecord, AsyncTriggerArcContext triggerContext){
+   protected override void action(sObject newRecord, sObject oldRecord, AsyncTriggerArcContext triggerContext){
          Opportunity newOppty = (Opportunity) newRecord;
          Opportunity oldRecord = (Opportunity) oldRecord;
          
