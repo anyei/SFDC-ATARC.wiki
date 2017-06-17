@@ -63,7 +63,7 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity',
 | Name                             	| Parameters                                                                      	| Returns         	| Description                                                                                                                                                              	|
 |----------------------------------	|---------------------------------------------------------------------------------	|-----------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | **Start**                            	|                                                                                 	| void            	| Starts the atarc engine. Must call from within a trigger.                                                                                                                	|
-| **getProcessesExecutionInformation** 	|                                                                                 	| Map\<string, AsyncTriggerArc.AsyncAsyncTriggerArcProcessInfo\>                	| Returns a map where the key is the process name and the value is an instance of the type AsyncTriggerArc.AsyncTriggerArcProcessInfo. It provides information of the status of a process. 	|
+| **getProcessesExecutionInformation** 	|                                                                                 	| Map\<string, AsyncTriggerArc.AsyncTriggerArcProcessInfo\>                	| Returns a map where the key is the process name and the value is an instance of the type AsyncTriggerArc.AsyncTriggerArcProcessInfo. It provides information of the status of a process. 	|
 | **bypass**                   	| **skipType**, string, This value represents the type of skip we want to do. The accepted list of values is the following: category, object, event, process. **skipValue**, this is the value respective to the skipType you choose. For instance if you want to skip specific process then skipValue sholud be the name of the process defined in the custom settings.     	| AsyncTriggerArc 	| Adds a bypass for a specific category or object, or event or process.                                                                                                                                    	|
 | **clearBypass**                   	| **skipType**, string, This value represents the type of skip we want to clear. The accepted list of values is the following: category, object, event, process. **skipValue**, this is the value respective to the skipType you choose to clear.     	| AsyncTriggerArc 	| Clears a bypass for a specific skip type.                                                                                                                                    	|
 
@@ -83,7 +83,7 @@ An instance of this class holds information about specific process. Calling the 
 
 ```java
 ...
- Map<string, AsyncTriggerArc.AsyncAsyncTriggerArcProcessInfo> processesInfo = AsyncTriggerArc.getProcessesExecutionInformation();
+ Map<string, AsyncTriggerArc.AsyncTriggerArcProcessInfo> processesInfo = AsyncTriggerArc.getProcessesExecutionInformation();
 ...
 ```
 
