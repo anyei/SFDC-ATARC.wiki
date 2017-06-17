@@ -26,16 +26,16 @@ The following is a list of general rules developers should follow:
 ### 2- After Events
 
 #### DON'T 
-* Record validations (add error calls, actually they wont work if "async" feature is set using atarc framework, "async" feature is not set they will work, but the ideal is that processes attached to "before" events handle the validations).
+* Record validations, the ideal is that processes attached to "before" events handle the validations (add error calls wont work if "async" feature is set using atarc framework ).
 
 
 #### DO
 * Record validation only when not using "async" feature
-* Submit approval process only when not using "async" feature.
+* Submit approval process only when not using "async" feature (if you want the users to see any approval process error).
 * DML Statements (insert, update, delete) "async" feature.
-* Http callouts "async" feature.
-* Chatter post "async" feature.
-* Email notifications using "async" feature.
+* Http callouts with "async" feature.
+* Chatter post with "async" feature.
+* Email notifications with "async" feature.
 
 
 # ATARC IMPLEMENTATION BEST PRACTICES
@@ -70,18 +70,18 @@ trigger ATARCOpportunityTrigger on Opportunity (before insert, before update, be
 
 
 ### Atarc Processes
-* Atarc Process (apex class implementing the AsyncTriggerArc.IAsyncTriggerArcFEA or AsyncTriggerArc.IAsyncTriggerArc  interface) should be focus on a single responsability.
+* Atarc Process (apex class extending the AsyncTriggerArc.AsyncTriggerArcFEAProcessBase or AsyncTriggerArc.AsyncTriggerArcProcessBase  abstract classes) should be focus on a single responsability.
 
 * Use atarc's trigger context variable in order to access the records being processed and more triggers variable.
 
 * Use atarc's trigger context **debug** method to print to the debug log. 
 
 ```java
-public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTriggerArcFEA {
+public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerArcFEAProcessBase {
     
     Set<id> oppties = new Set<id>();
 
-    public void filter(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+    protected override void filter(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
       Opportunity oldR = (Opportunity)oldRecord;
       Opportunity newR = (Opportunity)newRecord;
 
@@ -90,7 +90,7 @@ public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTrigg
           oppties.add(newR.Id);
     }
     
-    public object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
+    protected override object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
     {  
        
          //this is printed to the log if "debug" is checked for the current process
@@ -100,7 +100,7 @@ public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTrigg
         
     }
     
-    public void action(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+    protected override void action(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
       //called one time per each record
     }
 
@@ -111,11 +111,11 @@ public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTrigg
 * Call **setFailed** method if the result of the atarc process is not the expected within the **execute** method.
 
 ```java
-public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTriggerArcFEA {
+public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerArcFEAProcessBase {
     
     Set<id> oppties = new Set<id>();
 
-    public void filter(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+    protected override void filter(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
       Opportunity oldR = (Opportunity)oldRecord;
       Opportunity newR = (Opportunity)newRecord;
 
@@ -124,7 +124,7 @@ public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTrigg
           oppties.add(newR.Id);
     }
     
-    public object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
+    protected override object execute(AsyncTriggerArc.AsyncTriggerArcContext triggerContext)
     {  
        if(oppties.size() <= 0){
           //allways do this if the operation will not give the correct result.
@@ -135,7 +135,7 @@ public class OpptyScoreCalculationProcess implements AsyncTriggerArc.IAsyncTrigg
         
     }
     
-    public void action(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+    protected override void action(sObject oldRecord, sObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
       //called one time per each record
     }
 
