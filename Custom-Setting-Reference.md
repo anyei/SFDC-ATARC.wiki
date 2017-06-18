@@ -10,11 +10,11 @@ And for the sake of the following reference, "process" or "the process" is an en
 
 So the following table gives you an idea of how this custom setting looks with records:
 
-| Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnError | Debug | DebugLevel | breakIfError | pattern |
+| Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnError | Debug | DebugLevel | breakIfError |
 |---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|---------|
-| NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        | EXECUTE |
-| WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        | EXECUTE |
-| ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsrt   | true     | true    | 1     |                  |                | true  | DEBUG      | false        | EXECUTE |
+| NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        |
+| WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        |
+| ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsrt   | true     | true    | 1     |                  |                | true  | DEBUG      | false        |
 
 #### Custom Settings Fields Reference
 
@@ -81,12 +81,6 @@ triggerContext.setFailed();
 ##### DependsOnFailure
 Represents the name of a process that **must not** run successfully before the current process for the current process to run. It works exactly the opposite of DependsOnSuccess.
 
-
-##### Pattern
-Text field. Represents the usage of the FEA pattern steps, all this does is to tell the engine what method to execute from either base class **AsyncTriggerArc.AsyncTriggerArcProcessBase** or **AsyncTriggerArc.AsyncTriggerArcFEAProcessBase**. The possible options are the following which can be combined using a pipe (ie. FILTER|EXECUTE|ACTION): 
-* FILTER
-* EXECUTE
-* ACTION
 
 The base class  **AsyncTriggerArc.AsyncTriggerArcProcessBase** only supports the option "EXECUTE" while the base class **AsyncTriggerArc.AsyncTriggerArcFEAProcessBase** supports the three options and they can be combined like this FILTER|ACTION|EXECUTE.
 
