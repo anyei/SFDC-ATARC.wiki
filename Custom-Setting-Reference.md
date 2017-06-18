@@ -11,7 +11,7 @@ And for the sake of the following reference, "process" or "the process" is an en
 So the following table gives you an idea of how this custom setting looks with records:
 
 | Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnError | Debug | DebugLevel | breakIfError |
-|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|---------|
+|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|
 | NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        |
 | WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        |
 | ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsrt   | true     | true    | 1     |                  |                | true  | DEBUG      | false        |
