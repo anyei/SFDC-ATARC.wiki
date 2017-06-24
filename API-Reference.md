@@ -2,7 +2,7 @@
 
 ## Apex Classes Diagram
 
-
+![class diagram](https://github.com/anyei/SFDC-ATARC/raw/master/class-diagram.png)
 
 ## AsyncTriggerArc 
 class
