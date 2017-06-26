@@ -72,14 +72,6 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity',
 | **getProcessesExecutionInformation** 	|                                                                                 	| Map\<string, AsyncTriggerArc.AsyncTriggerArcProcessInfo\>                	| Returns a map where the key is the process name and the value is an instance of the type AsyncTriggerArc.AsyncTriggerArcProcessInfo. It provides information of the status of a process. 	|
 
 
-
-
-### Public Static Methods
-
-| Name                             	| Parameters                                                                      	| Returns         	| Description                                                                                                                                                              	|
-|----------------------------------	|---------------------------------------------------------------------------------	|-----------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| **globalDebug**                            	| msg, object. Represents a value to print in the debug                                                                                	| void            	| This will allow to print to the debug log any value. If you are running in the atarc context, it will inherit the debug mode from process being executed. If you call this from within a helper class it should work the same as if you were calling the **debug** method from the **triggerContext** variable.                                                                                                                	|
-
 ## AsyncTriggerArc.AsyncTriggerArcProcessInfo
 class
 ***
