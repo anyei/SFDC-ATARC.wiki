@@ -23,7 +23,7 @@ The following is an apex class use as an atarc process.
  */ 
 public class UpdateRenewalDate extends AsyncTriggerArc.AsyncTriggerArcFEAProcessBase {
     
-    protected override void action(SObject oldRecord, SObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
+    protected override void filter(SObject oldRecord, SObject newRecord, AsyncTriggerArc.AsyncTriggerArcContext triggerContext){
         Opportunity oldOppty = (Opportunity)oldRecord;
         Opportunity newOppty = (Opportunity)newRecord;
         
