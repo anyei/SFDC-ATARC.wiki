@@ -53,8 +53,14 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity',
 
 | Name                             	| DataType                                                                      	| Description                                                                                                                                                              	|
 |----------------------------------	|---------------------------------------------------------------------------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-|PROCESS_EXECUTED|string|Constant value representing an atarc process status of "Executed"|
-|PROCESS_FAILED|string|Constant value representing an atarc process status of "Failed"|
+|PROCESS_EXECUTED|string|Constant value, represents an atarc process status of "Executed"|
+|PROCESS_FAILED|string|Constant value, represents an atarc process status of "Failed"|
+|CATEGORY_SKIP|string|Constant value, represents  "category" value use in the bypass api.|
+|OBJECT_SKIP|string|Constant value, represents "object" value use in the bypass api. |
+|EVENT_SKIP|string|Constant value, represents "event" value use in the bypass api. |
+|PROCESS_SKIP|string|Constant value, represents "process" value use in the bypass api. |
+|FRAMEWORK_NAME|string|Constant value, represents "ATARC" value framework name use by the debug mechanism. |
+|GOVERNOR_LIMITS_QUEUEABLE|string|Constant value representing an atarc process status of "Failed"|
 |globalSkip|boolean|Use this if you want to skip all the processes at once from within a transaction. If true, no injections from within the custom setting will be evaluated and everything will be skipped. Think of this as a global bypass.|
 |globalDebugMode|boolean|Use this if you want to silent atarc's debug general info|
 
