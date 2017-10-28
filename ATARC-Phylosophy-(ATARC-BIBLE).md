@@ -26,16 +26,16 @@ The following is a list of general rules developers should follow:
 ### 2- After Events
 
 #### DON'T 
-* Record validations, the ideal is that processes attached to "before" events handle the validations (add error calls wont work if "async" feature is set using atarc framework ).
+* Record validations, the ideal is that processes attached to "before" events handle the validations (add error calls wont work if "async" feature is set using atarc framework ). 
 
 
 #### DO
 * Record validation only when not using "async" feature
-* Submit approval process only when not using "async" feature (if you want the users to see any approval process error).
+* Submit approval process only when not using "async" feature (if you want the users to see any approval process error). If you dont care if when submitting a record for approval you get validation errors then you can make the process async.
 * DML Statements (insert, update, delete) "async" feature.
-* Http callouts with "async" feature.
-* Chatter post with "async" feature.
-* Email notifications with "async" feature.
+* Http callouts ideally with "async" feature.
+* Chatter post ideally with "async" feature.
+* Email notifications ideally with "async" feature.
 
 
 # ATARC IMPLEMENTATION BEST PRACTICES
