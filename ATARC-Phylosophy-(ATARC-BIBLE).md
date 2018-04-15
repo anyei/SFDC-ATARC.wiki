@@ -106,7 +106,17 @@ public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerAr
 
 }
 ```
+* Use AsyncTriggerArc.debug from helpers classes whenever is needed to try to write to the debug log from outside. this will behave as triggerContext.debug.
 
+```java
+public class DummyHelper {
+    public static void Calculate(){
+        integer result=1+2;
+        AsyncTriggerArc.debug('this is the result = '+result);
+    }
+
+}
+```
 
 * Call **setFailed** method if the result of the atarc process is not the expected within the **execute** method.
 
