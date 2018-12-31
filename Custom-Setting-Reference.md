@@ -14,7 +14,7 @@ So the following table gives you an idea of how this custom setting looks with r
 |---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|
 | NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        |
 | WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        |
-| ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsrt   | true     | true    | 1     |                  |                | true  | DEBUG      | false        |
+| ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsert   | true     | true    | 1     |                  |                | true  | DEBUG      | false        |
 
 #### Custom Settings Fields Reference
 
