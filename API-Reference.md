@@ -57,8 +57,8 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity',
 |PROCESS_SKIP|string|Constant value, represents "process" value use in the bypass api. |
 |FRAMEWORK_NAME|string|Constant value, represents "ATARC" value framework name use by the debug mechanism. |
 |GOVERNOR_LIMITS_QUEUEABLE|string|Constant value, salesforce's max number of enqueueJob calls in a transaction. |
-|globalSkip|boolean|Use this if you want to skip all the processes at once from within a transaction. If true, no process from within the custom metadata type will be evaluated and everything will be skipped. You can set this value from the custom setting ATARC Global Setting. Think of this as a global bypass.|
-|globalDebugMode|boolean|Use this if you want to silent atarc's debug general info. You can set this value from the custom setting ATARC Global Setting.|
+|globalSkip|boolean|Use this if you want to skip all the processes at once from within a transaction. If true, no process from within the custom metadata type will be evaluated and everything will be skipped. You can set this value with the "SkipAll" field from the custom setting ATARC Global Setting. Think of this as a global bypass.|
+|globalDebugMode|boolean|Use this if you want to silent atarc's debug general info. You can set this value with the "debug" from the custom setting ATARC Global Setting.|
 
 ### Public Static Methods
 
