@@ -1,9 +1,5 @@
 # API Reference
 
-## Apex Classes Diagram
-
-![class diagram](https://github.com/anyei/SFDC-ATARC/raw/master/class-diagram.png)
-
 ## AsyncTriggerArc 
 class
 ***
@@ -61,14 +57,14 @@ AsyncTriggerArc atarc = new AsyncTriggerArc('Opportunity',
 |PROCESS_SKIP|string|Constant value, represents "process" value use in the bypass api. |
 |FRAMEWORK_NAME|string|Constant value, represents "ATARC" value framework name use by the debug mechanism. |
 |GOVERNOR_LIMITS_QUEUEABLE|string|Constant value, salesforce's max number of enqueueJob calls in a transaction. |
-|globalSkip|boolean|Use this if you want to skip all the processes at once from within a transaction. If true, no injections from within the custom setting will be evaluated and everything will be skipped. Think of this as a global bypass.|
-|globalDebugMode|boolean|Use this if you want to silent atarc's debug general info|
+|globalSkip|boolean|Use this if you want to skip all the processes at once from within a transaction. If true, no process from within the custom metadata type will be evaluated and everything will be skipped. You can set this value from the custom setting ATARC Global Setting. Think of this as a global bypass.|
+|globalDebugMode|boolean|Use this if you want to silent atarc's debug general info. You can set this value from the custom setting ATARC Global Setting.|
 
 ### Public Static Methods
 
 | Name                             	| Parameters                                                                      	| Returns         	| Description                                                                                                                                                              	|
 |----------------------------------	|---------------------------------------------------------------------------------	|-----------------	|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| **debug**                            	| msg, object                                                                                	| void            	| Use this method instead of system.debug in order to print anything to the debug output, the framework may determine to print or not if the running process has the debug mode flag set to true. This is very powerful since debugs may be dynamically turned on or off from the custom settings.                                                                                                                	|
+| **debug**                            	| msg, object                                                                                	| void            	| Use this method instead of system.debug in order to print anything to the debug output, the framework may determine to print or not if the running process has the debug mode flag set to true. This is very powerful since debugs may be dynamically turned on or off from the custom metadata type settings.                                                                                                                	|
 
 ### Public Instance Methods
 
@@ -108,11 +104,11 @@ This is a very important class. An instance of this apex class is passed by the 
 
 | Name                  	| Parameters                                                                 	| Returns 	| Description                                                                                                                                                       	|
 |-----------------------	|----------------------------------------------------------------------------	|---------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| getProcessData        	| processName, string, this is the name of a process from the custom setting 	| object  	| This method let's you get the output of a process. The output is actually the value returned from the **execute** method of the base class AsyncTriggerArc.AsyncTriggerArcProcessBase or AsyncTriggerArc.AsyncTriggerArcFEAProcessBase. One can pass data from a process to another by leveraging this method.       	|
+| getProcessData        	| processName, string, this is the name of a process from the custom metadata type 	| object  	| This method let's you get the output of a process. The output is actually the value returned from the **execute** method of the base class AsyncTriggerArc.AsyncTriggerArcProcessBase or AsyncTriggerArc.AsyncTriggerArcFEAProcessBase. One can pass data from a process to another by leveraging this method.       	|
 | getCurrentProcessName 	|                                                                            	| string  	| Returns the name of the current process that actually executed the apex class ( atarc process ).                                                                  	|
-| getProcessStatus      	| processName, string, this is the name of a process from the custom setting 	| string  	| Returns the status of a given process. The possible return values are Executed, Failed or null. If the process has not been called yet, the return value is null. 	|
+| getProcessStatus      	| processName, string, this is the name of a process from the custom metadata type setting 	| string  	| Returns the status of a given process. The possible return values are Executed, Failed or null. If the process has not been called yet, the return value is null. 	|
 | setFailed             	|                                                                            	| void    	| Set the current processes status as Failed.                                                                                                                       	|
-| **bypass**                   	| **skipType**, string, This value represents the type of skip we want to do. The accepted list of values is the following: category, object, event, process. **skipValue**, this is the value respective to the skipType you choose. For instance if you want to skip specific process then skipValue sholud be the name of the process defined in the custom settings.     	| AsyncTriggerArcContext 	| Adds a bypass for a specific category or object, or event or process.                                                                                                                                    	|
+| **bypass**                   	| **skipType**, string, This value represents the type of skip we want to do. The accepted list of values is the following: category, object, event, process. **skipValue**, this is the value respective to the skipType you choose. For instance if you want to skip specific process then skipValue sholud be the name of the process defined in the custom metadata type setting.     	| AsyncTriggerArcContext 	| Adds a bypass for a specific category or object, or event or process.                                                                                                                                    	|
 | **clearBypass**                   	| **skipType**, string, This value represents the type of skip we want to clear. The accepted list of values is the following: category, object, event, process. **skipValue**, this is the value respective to the skipType you choose to clear.     	| AsyncTriggerArcContext 	| Clears a bypass for a specific skip type.                                                                                                                                    	|
 | **debug**                   	| msg, object     	| void 	| Use this method instead of system.debug in order to print anything to the debug log, the framework may print or not if the running process has debug mode flat set to true. This is powerful since debugs can be turned on or off dynamically.                                                                                                                                    	|
 
@@ -135,7 +131,7 @@ This is a very important class. An instance of this apex class is passed by the 
 abstract class
 ***
 
-Any class extending this abstract class will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. It only contains a simple method to override, **execute**. 
+Any class extending this abstract class will become ATARC compliant, this means, it can be listed in the custom metadata type setting and it can be used as an atarc process. It only contains a simple method to override, **execute**. 
 **If any constructor is defined, the class must have at least one parameter less constructor, no constructor defined is also acceptable.**
 
 ```java
@@ -164,7 +160,7 @@ The engine will provide an instance of **AsyncTriggerArc.AsyncTriggerArcContext*
 abstract class
 ***
 
-Any class extending this abstract class will become ATARC compliant, this means, it can be listed in the custom setting and it can be used as an atarc process. This one contains three methods, **filter**, **execute** and **action**. This is actually following the FEA pattern.
+Any class extending this abstract class will become ATARC compliant, this means, it can be listed in the custom metadata type setting and it can be used as an atarc process. This one contains three methods, **filter**, **execute** and **action**. This is actually following the FEA pattern.
  
 **If any constructor is defined, the class must have at least one parameter less constructor, no constructor defined is also acceptable.**
 
