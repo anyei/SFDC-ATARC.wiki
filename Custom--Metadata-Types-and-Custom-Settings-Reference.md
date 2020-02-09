@@ -1,25 +1,25 @@
-# Custom Setting Reference
+# Custom  Metadata Types and Custom Settings Reference
 
-## Custom Setting ATARC Process Settings
+## Custom Metadata Type "ATARC Process Settings"
 
-The custom setting **ATARC Process Settings** is a key player in the overall architecture of ATARC as is the source from where the engine will get the trigger subscriptions or better said what process will run on what particular object/event. In other words, you need this to define a process to run. One record in this custom settings represents a process/class to run. 
+The custom metadata type **ATARC Process Settings** is a key player in the overall architecture of ATARC as is the source from where the engine will get what processes will run on what particular object/event. In other words, you need this to define a process to run. One record in this custom metadata type represents a process/apex class to run. 
 
-Each field in the custom setting is tied to a particular ATARC feature and plays a role (except the "Description" field, it is just to provide a brief description of the process/apex class).
+Each field in the custom metadata type is tied to a particular ATARC feature and plays a role (except the "Description" field, it is just to provide a brief description of the process/apex class and the "Label" field).
 
-And for the sake of the following reference, "process" or "the process" is an entry in this custom setting object.
+And for the sake of the following reference, "process" or "the process" is an entry in this custom metadata type object.
 
-So the following table gives you an idea of how this custom setting looks with records:
+So the following table gives you an idea of how this custom metadata type records looks with records:
 
-| Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnError | Debug | DebugLevel | breakIfError |
-|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|
-| NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        |
-| WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        |
-| ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsert   | true     | true    | 1     |                  |                | true  | DEBUG      | false        |
+| Label | ATARC Process Setting Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnFailure | Debug | DebugLevel | breakIfError | Isolate
+|---------------------------|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|--------------|
+| Name Changer | NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        | false |
+| Win Probability | WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        | false |
+| Complex Notification | ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsert   | true     | true    | 1     |                  |                | true  | DEBUG      | false        | false |
 
-#### Custom Settings Fields Reference
+#### Custom Metadata Type Fields Reference
 
-##### name
-The name of the process, this field is unique (regular name field on custom settings). ATARC use this field to identify the process. Also it is used by other processes to access to particular information, such as the status of the process (executed successfully or failed) or data output produced by a process. The following example shows the usage of the method **getProcessData** which is part of the triggerContext parameter, as you can see it uses the name of the process to get the result of the execution of 'NameChanger1' (of course in this case 'NameChanger1' ran before RocketLauncher process: 
+##### ATARC Process Setting Name
+The name of the process, this field is unique (regular DeveloperName field on custom metadata types). ATARC use this field to identify the process. Also it is used by other processes to access to particular information, such as the status of the process (executed successfully or failed) or data output produced by a process. The following example shows the usage of the method **getProcessData** which is part of the triggerContext parameter, as you can see it uses the name of the process to get the result of the execution of 'NameChanger1' (in this case 'NameChanger1' ran before RocketLauncher process: 
 ```java 
 public class RocketLauncher extends AsyncTriggerArc.AsyncTriggerArcProcessBase {
     
@@ -38,7 +38,7 @@ public class RocketLauncher extends AsyncTriggerArc.AsyncTriggerArcProcessBase {
 
 
 ##### ApexHelperClassName 
-Name of the helper class with the functionality (code) that will be executed by ATARC from within the specified trigger. This apex class must exist in the org and it must extend the base class AsyncTriggerArc.AsyncTriggerArcProcessBase or AsyncTriggerArc.AsyncTriggerArcFEAProcessBase. This is what we call the process as you can think of this as a unit of work. You can specify an inner class as well as long as they have thye **public** access modifier, for example: MyFirstClass.MySecondCalculator 
+Name of the helper class with the functionality (code) that will be executed by ATARC from within the specified trigger. This apex class must exist in the org and it must extend the base class AsyncTriggerArc.AsyncTriggerArcProcessBase or AsyncTriggerArc.AsyncTriggerArcFEAProcessBase. This is what we call the process as you can think of this as a unit of work. You can specify an inner class as well as long as they have the **public** access modifier, for example: MyFirstClass.MySecondCalculator 
 MySecondCalculator would be a public class defined within MyFirstClass.
 
 ##### SObject
