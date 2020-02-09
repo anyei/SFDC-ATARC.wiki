@@ -124,4 +124,6 @@ Text field. If **Debug** is set to true, this field will tell the system the lev
 * FINER
 * FINEST
 
+##### Isolate
+Checkbox/Boolean switch to turn on/off. If true and IsAsync is also true, the queueable transaction will not be shared with any other process further in the list. If false and IsAsync is also true, the queueable transaction will be shared with any other process further in the list.
 ----
