@@ -60,7 +60,7 @@ A value represents the trigger event the process will run on. The possible optio
 Checkbox/boolean switch to turn on/off. If true ATARC will take the process into consideration to run, otherwise it will not even be evaluated.
 
 ##### isAsync
-Checkbox/boolean switch to turn on/off. If true ATARC will run the specified apex class as a queueable using a queuable wrapper. According to the **ATARC BIBLE** there are little few scenarios where you will run the specified apex class with this set to true from within a **before** event, so please keep in mind it is very important thing that all the pieces are in the correct place in order to get the max out of your transactions. This is a powerful feature which used wisely it could help to reduce a lot of transaction stress from your org. Processes with isAsync set to true may affect the order of execution.
+Checkbox/boolean switch to turn on/off. If true ATARC will run the specified apex class as a queueable using a queuable wrapper. According to the **ATARC BIBLE** there are little few scenarios where you will run the specified apex class with this set to true from within a **before** events, so please keep in mind it is very important thing that all the pieces are in the correct place in order to get the max out of your transactions. This is a powerful feature which used wisely it could help to reduce a lot of transaction stress from your org. Processes with isAsync set to true may affect the order of execution. The field "Isolate" affects directly the queuable behavior, further in this documentation there is a description specific for this field.
 
 ##### Order
 Numeric field representing the order for the process when multiple process are hooked with the same combination of sObjectName/Event. This gives you real control of what goes first and what's next. **NOTE**: The processes with isAsync set to false will be grouped and considering the sObjectName/Event conbination will be sorted and executed depending on the Order field. This also happens with the processes with isAsync set to true, but since they are both grouped, the ones with the isAsync set to false will always run first, the second group will run from the queuable wrapper.
@@ -123,6 +123,7 @@ Text field. If **Debug** is set to true, this field will tell the system the lev
 * FINE
 * FINER
 * FINEST
+
 
 ##### Isolate
 Checkbox/Boolean switch to turn on/off. If true and IsAsync is also true, the queueable transaction will not be shared with any other process further in the list. If false and IsAsync is also true, the queueable transaction will be shared with any other process further in the list.
