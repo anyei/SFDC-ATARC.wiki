@@ -138,10 +138,10 @@ transaction begins>>------enqueue process 1-------execute process 2------execute
 If false and "IsAsync" is also true, the queueable transaction will be shared with any other process further in the list, that means the queueable will get enqueued and then once salesforce runs it, the atarc engine will execute the next pending processes from the queueable transaction. See the next graphic as example:
  
 ```java 
-transaction begins>>----enqueue process 1
+transaction begins>>----enqueue process 1-----execute process 4
                                .
                                .
-                         queueable transaction beings-----execute process 1-------execute process 2
+                         queueable transaction beings-----execute process 1-------execute process 2----execute process 3
 
 ``` 
 ----
