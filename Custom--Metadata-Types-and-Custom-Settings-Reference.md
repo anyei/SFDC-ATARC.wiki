@@ -14,7 +14,7 @@ So the following table gives you an idea of how this custom metadata type record
 |---------------------------|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|--------------|
 | Name Changer | NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        | false |
 | Win Probability | WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        | false |
-| Complex Notification | ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsert   | true     | true    | 1     |                  |                | true  | DEBUG      | false        | false |
+| Complex Notification | ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsert   | true     | true    | 1     |                  |                | true  | DEBUG      | false        | true |
 
 #### Custom Metadata Type Fields Reference
 
