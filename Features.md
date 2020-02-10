@@ -37,3 +37,8 @@ Not sure if in the future we want this to have an api method so that we expand t
 ### Bypass API
 
 An api is available to bypass by category, object, event, or even the process name. A global bypass flag is available also to prevent all the processes from being executed.
+
+
+### Debug different 
+
+If you use the api to write debug logs provided by the engine's trigger context, you may be able to easily turn on or off the debug on the fly. With this, you will be able to debug smarter by just putting on the single process's debug you want to focus on thus seeing less garbage from the debug, besides you will be able to easily identify the debug belonging to a particular process hence you could filter better from the developer console.
