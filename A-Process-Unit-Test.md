@@ -1,6 +1,6 @@
 ## How to test an atarc process.
 
-### Option 1
+### Option 1 - Custom Metadata Type Record existing in the sandbox/production environment
 
 * Let's assume there is an opportunity trigger with the atarc engine running.
 
