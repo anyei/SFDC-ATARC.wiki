@@ -1,6 +1,8 @@
 ## How to test an atarc process.
 
-Let's assume there is an opportunity trigger with the atarc engine running.
+### Option 1
+
+* Let's assume there is an opportunity trigger with the atarc engine running.
 
 ```java
 /* Created By : anyei
@@ -38,7 +40,9 @@ public class UpdateRenewalDate extends AsyncTriggerArc.AsyncTriggerArcFEAProcess
 }
 ```
 
-The following is the test class for the class above:
+And there is a custom metadata record in the sandbox/production environment already there.
+
+* The following is the test class for the class above:
 
 
 ```java
@@ -52,15 +56,6 @@ The following is the test class for the class above:
 public class UpdateRenewalDateTest {
     
     @testsetup static void setup(){
-        
-        //Register the atarc process with the custom setting.
-        List<AsyncTriggerArqSettings__c> testSettings = new List<AsyncTriggerArqSettings__c>{
-            new AsyncTriggerArqSettings__c(Name='Update Renewal Date',SObject__c='Opportunity', ApexHelperClassName__c='UpdateRenewalDate',
-                                           Event__c='BeforeUpdate',IsActive__c=true,Order__c=1, isAsync__c=false)
-         };
-                    
-         insert testSettings;
-        
         
         Opportunity oppty = new Opportunity(Name='Opportunity 1',CloseDate =date.today().addDays(1), Renewal_Date__c=Date.Today(), StageName='Identify');
         insert oppty;
