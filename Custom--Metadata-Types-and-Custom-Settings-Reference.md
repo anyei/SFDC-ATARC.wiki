@@ -128,17 +128,20 @@ Text field. If **Debug** is set to true, this field will tell the system the lev
 ##### Isolate
 Checkbox/Boolean switch to turn on/off. If true and "IsAsync" is also true, the queueable transaction will not be shared with any other process further in the list, that means the queueable will get enqueued so that salesforce runs it whenever it wants, then the next processes to execute will be executed without waiting for it to finish. See the next simple graphic as example:
  
-                              
+```java                             
 transaction begins>>------enqueue process 1-------execute process 2------execute process 3-----execute process 4
                                   .                          
                                   .                         
                            queueable transaction begins -----execute process 1 
-                             
+```
+
 If false and "IsAsync" is also true, the queueable transaction will be shared with any other process further in the list, that means the queueable will get enqueued and then once salesforce runs it, the atarc engine will execute the next pending processes from the queueable transaction. See the next graphic as example:
  
+```java 
 transaction begins>>----enqueue process 1
                                .
                                .
                          queueable transaction beings-----execute process 1-------execute process 2
 
+``` 
 ----
