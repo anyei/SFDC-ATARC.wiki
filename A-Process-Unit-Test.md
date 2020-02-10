@@ -40,10 +40,14 @@ public class UpdateRenewalDate extends AsyncTriggerArc.AsyncTriggerArcFEAProcess
 }
 ```
 
-And there is a custom metadata record in the sandbox/production environment already there.
+And there is a custom metadata record in the sandbox/production environment already there, should look like as follow:
 
-* The following is the test class for the class above:
 
+| Label | ATARC Process Setting Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnFailure | Debug | DebugLevel | breakIfError | Isolate
+|---------------------------|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|--------------|
+| Update Renewal Date | UpdateRenewalDate            | UpdateRenewalDate         | Opportunity | BeforeUpdate | true     | false   | 1     |                  |                | true  | DEBUG      | false        | false |
+
+* The following is the test class for the class above, all it does is in the setup method creating an opportunity record with the desired field values, and it has a test method to run the specific test case desired:
 
 ```java
 /*
@@ -78,3 +82,5 @@ public class UpdateRenewalDateTest {
    
 }
 ```
+
+Since the custom sandbox/production environment where the test is running already has the custom metadata type record the test class doesn't have to do anything about it rather just focus on the records and test scenario it wants to do.
