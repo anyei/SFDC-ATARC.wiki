@@ -6,7 +6,7 @@ A helper apex class is a unit of work with a single process responsibility.
  
 ### Real time turn on/off of process
 
-This is a time saver feature. By making possible to activate or deactivate specific process (apex class) in real time it makes the business analyst happy as the immediate need of shutting down some specific functionality can happen within a minute technically, it makes the administrators happy as they will play a role in this (ideally they will be the ones turning the functionality off by editing the custom setting record), it makes the development team happy as there is no code deployment involved and taking away a process of updating the code saved the precious time for developers and dev ops guys to have to deal with "removing" or even "commenting" specific parts of code in helpers or even triggers from production.
+This is a time saver feature. By making possible to activate or deactivate specific process (apex class) in real time it makes the business analyst happy as the immediate need of shutting down some specific functionality can happen within a minute technically, it makes the administrators happy as they will play a role in this (ideally they will be the ones turning the functionality off by editing the custom metadata type record), it makes the development team happy as there is no code deployment involved and taking away a process of updating the code saved the precious time for developers and dev ops guys to have to deal with "removing" or even "commenting" specific parts of code in helpers or even triggers from production.
 
 ### Order of execution
 
