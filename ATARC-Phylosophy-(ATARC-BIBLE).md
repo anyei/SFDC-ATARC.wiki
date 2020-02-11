@@ -150,6 +150,8 @@ public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerAr
     }
 
 }
+
+* When using async processes avoid going behond 4 level of async chaining since salesforce has a hard limit of 5 async depth.
 ```
 
 
