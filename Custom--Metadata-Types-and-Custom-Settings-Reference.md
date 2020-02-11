@@ -145,7 +145,7 @@ transaction begins>>----enqueue process 1-----execute process 4-----<<transactio
 
 ``` 
 
-This means we can actually chain async processes (technically queueable), consider the following graphical example:
+This means we can actually chain async processes (technically queueable) when the Isolate field is set to false and IsAsync true, consider the following graphical example:
 
 ```java 
 transaction begins>>----enqueue process 1-----execute process 4-----<<transaction ends
@@ -159,4 +159,6 @@ transaction begins>>----enqueue process 1-----execute process 4-----<<transactio
                                                                                                                                              .                                                                             
                                                                                                                                    queable transaction begins------execute process 3------queable transaction ends 
 ``` 
+*Keep in mind, as of now, salesforce only permits 5 level of chaining (depth), it will throw an error when you try to enqueue the level 6.*
+Try to avoid chaining more than 4 async processes to keep it safe.
 ----
