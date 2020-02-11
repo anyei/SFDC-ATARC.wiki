@@ -159,6 +159,21 @@ transaction begins>>----enqueue process 1-----execute process 4-----<<transactio
                                                                                                                                              .                                                                             
                                                                                                                                    queable transaction begins------execute process 3------queable transaction ends 
 ``` 
-*Keep in mind, as of now, salesforce only permits 5 level of chaining (depth), it will throw an error when you try to enqueue the level 6.*
-Try to avoid chaining more than 4 async processes to keep it safe.
+*Keep in mind, as of now, salesforce only permits 5 level of chaining (depth), it will throw an error when you try to enqueue the level 6. Try to avoid chaining more than 4 async processes to keep it safe.*
+
+## Custom Settings "ATARC Global Setting"
+
+#### Custom Settings Fields Reference
+
+##### Debug
+Checkbox/Boolean switch to turn on/off. If true, additional debug logs are added by the engine to the transaction which are independent from the executed processes. When false, these logs are not included in the transaction.
+
+##### LoopLimit
+
+Numeric field to limit the trigger recursion execution, by default the value is 1 (recommended) but it can be changed. This will be the default value used in each process execution unless specified using triggerContext.transactionLoop by the process itself.
+
+##### SkipAll
+
+Checkbox/Boolean swith to turn on/off. If true, all the processes are skip and no one is executed. This is a way to prevent all the processes from getting executed if needed.
+
 ----
