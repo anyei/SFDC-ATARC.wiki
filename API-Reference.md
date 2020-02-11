@@ -125,6 +125,7 @@ This is a very important class. An instance of this apex class is passed by the 
 | newMap   	| Map<Id, SObject> 	| Similar to trigger.newmap, It contains a map of records which are the initiators of the DML that fired the triggers events.      	|   	|
 | oldList  	| List<SObject>    	| Similar to trigger.old.,It contains a list of records which are the previous state of the records within the newList property.   	|   	|
 | oldMap   	| Map<Id,SObject>  	| Similar to trigger.oldmap.,It contains a list of records which are the previous state of the records within the newMap property. 	|   	|
+| transactionLoop   	| integer  	| Controls the recursion limits of the triggers. Initial value is taken from ATARC Global Settings LoopLimit field. 	|   	|
 
 
 ## AsyncTriggerArc.AsyncTriggerArcProcessBase
