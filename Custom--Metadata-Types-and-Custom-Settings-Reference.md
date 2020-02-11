@@ -144,4 +144,20 @@ transaction begins>>----enqueue process 1-----execute process 4-----<<transactio
                          queueable transaction beings-----execute process 1-------execute process 2----execute process 3-----queueable transaction ends
 
 ``` 
+
+This means we can actually chain async processes (technically queueable), consider the following graphical example:
+
+```java 
+transaction begins>>----enqueue process 1-----execute process 4-----<<transaction ends
+                               .
+                               .
+                         queueable transaction beings-----execute process 1-----enqueue process 2-----queueable transaction ends
+                                                                                       .
+                                                                                       .
+                                                                                execute process 2----enqueue process 3------queueable transaction ends
+                                                                                                           .
+                                                                                                           .
+                                                                                                     execute process 2------queable transaction ends 
+
+``` 
 ----
