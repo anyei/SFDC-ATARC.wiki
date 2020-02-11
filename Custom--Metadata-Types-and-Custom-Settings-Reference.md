@@ -155,12 +155,8 @@ transaction begins>>----enqueue process 1-----execute process 4-----<<transactio
                                                                                        .
                                                                                        .
                                                                                 queueable transaction begins-----execute process 2----enqueue process 3------queueable transaction ends                                            
-                                                                                                                  
-                                    .                                                                                    
-                                                                                                                  
-                                    .                                                                             
-                                                                                                            
-                        queable transaction begins------execute process 3------queable transaction ends 
-
+                                                                                                                                             .                                                                                    
+                                                                                                                                             .                                                                             
+                                                                                                                                   queable transaction begins------execute process 3------queable transaction ends 
 ``` 
 ----
