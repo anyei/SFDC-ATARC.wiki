@@ -138,17 +138,17 @@ transaction begins>>------enqueue process 1-------execute process 2------execute
 If false and "IsAsync" is also true, the queueable transaction will be shared with any other process further in the list, that means the queueable will get enqueued and then once salesforce runs it, the atarc engine will execute the next pending processes from the queueable transaction. See the next graphic as example:
  
 ```java 
-transaction begins>>----enqueue process 1-----execute process 4-----<<transaction ends
-                               .
-                               .
-                         queueable transaction beings-----execute process 1-------execute process 2----execute process 3-----queueable transaction ends
+transaction begins>>----execute process 1------enqueue process 2------<<transaction ends
+                                                       .
+                                                       .
+                                            queueable transaction beings-----execute process 2-------execute process 3----execute process 4-----queueable transaction ends
 
 ``` 
 
 This means we can actually chain async processes (technically queueable) when the Isolate field is set to false and IsAsync true, consider the following graphical example:
 
 ```java 
-transaction begins>>----enqueue process 1-----execute process 4-----<<transaction ends
+transaction begins>>----enqueue process 1-------<<transaction ends
                                .
                                .
                          queueable transaction beings-----execute process 1-----enqueue process 2-----queueable transaction ends
