@@ -29,10 +29,9 @@ Or even further, doing the exact opposite. Process A ran successfully we can spe
 
 Yes, you are reading correct. In the old days where you had all the logic inside a trigger, if you do specific process producing an output you could use that output further in the trigger logic. Not only you could pass outputs between processes (Process A returns an output and process B use it) for synchronous operations but also you can do it for async (queueble) operations.
 
-### Control over transaction running twice or more.
-SO far, the default is only a single execution for every process/trigger etc within the same DML transaction. If by any chance an apex class insert/update/delete records causing the same processes to run one more time, they will not be executed.
-
-Not sure if in the future we want this to have an api method so that we expand the recursion to n loops. I dont think this is necessary actually but if someone says it is actually needed i'll expose an api for this.
+### Control over processes running than once
+If by any reason a transaction has to run triggers two times or more, you can control if your atarc processes should also be executed this many times.
+Using the ATARC Global Setting custom setting you can define a default number of times a atarc processes should be executed in such scenario. Also, at each individual process level you can override this when the "Override Loop Limit" field is true specifying the value in the "LoopLimit" field from the ATARC Trigger Setting custom metadata type. Lastly, each process from the code itself are also able to do this by setting the trigger context's LoopLimit variable. 
 
 ### Bypass API
 
