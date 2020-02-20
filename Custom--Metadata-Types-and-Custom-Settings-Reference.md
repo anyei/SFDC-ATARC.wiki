@@ -161,16 +161,33 @@ transaction begins>>----enqueue process 1-------<<transaction ends
 ``` 
 *Keep in mind, as of now, salesforce only permits 5 level of chaining (depth), it will throw an error when you try to enqueue the level 6. Try to avoid chaining more than 4 async processes to keep it safe.*
 
+##### Override Loop Limit
+
+Checkbox/Boolean switch to turn on/off. If true, the LoopLimit field is used to control how many times the process can be executed within a recursive transaction.
+
+##### LoopLimit
+
+Numeric field to control how many times the process can be executed within recursive transaction only if "Override Loop Limit" is checked, if not then "ATARC Global Settings" custom settings controls this or from the code using triggerContext.LoopLimit by the process itself allow the process to be executed n times.
+
+```java 
+//code here
+...
+triggerContext.LoopLimit = 2;
+...
+//more code
+``` 
+
 ## Custom Settings "ATARC Global Setting"
 
 #### Custom Settings Fields Reference
 
 ##### Debug
+
 Checkbox/Boolean switch to turn on/off. If true, additional debug logs are added by the engine to the transaction which are independent from the executed processes. When false, these logs are not included in the transaction.
 
 ##### LoopLimit
 
-Numeric field to limit the trigger recursion execution, by default the value is 1 (recommended) but it can be changed. This will be the default value used in each process execution unless specified using triggerContext.transactionLoop by the process itself.
+Numeric field to control how many times the processes can be executed within recursive transactions, by default the value is 1 (recommended) but it can be changed. This will be the default value used in each process execution unless specified in the ATARC Process Setting record when "Override Loop Limit" is checked and "LoopLimit" field has a value. Additionally, from the code using triggerContext.LoopLimit by the process itself allow the process to be executed n times.
 
 ##### SkipAll
 
