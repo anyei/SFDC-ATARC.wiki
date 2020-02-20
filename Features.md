@@ -31,7 +31,7 @@ Yes, you are reading correct. In the old days where you had all the logic inside
 
 ### Control over processes running than once
 If by any reason a transaction has to run triggers two times or more, you can control if your atarc processes should also be executed this many times.
-Using the ATARC Global Setting custom setting you can define a default number of times a atarc processes should be executed in such scenario. Also, at each individual process level you can override this when the "Override Loop Limit" field is true specifying the value in the "LoopLimit" field from the ATARC Trigger Setting custom metadata type. Lastly, each process from the code itself are also able to do this by setting the trigger context's LoopLimit variable. 
+Using the ATARC Global Setting custom setting you can define a default number of times a atarc processes should be executed in such scenario. Also, at each individual process level you can override this when the "Override Loop Limit" field is true specifying the value in the "LoopLimit" field from the "ATARC Process Settings" custom metadata type. Lastly, each process from the code itself are also able to do this by setting the trigger context's LoopLimit variable. 
 
 ### Bypass API
 
