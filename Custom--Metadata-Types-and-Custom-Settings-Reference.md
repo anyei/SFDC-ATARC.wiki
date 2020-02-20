@@ -10,11 +10,11 @@ And for the sake of the following reference, "process" or "the process" is an en
 
 So the following table gives you an idea of how this custom metadata type records looks with records:
 
-| Label | ATARC Process Setting Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnFailure | Debug | DebugLevel | breakIfError | Isolate
-|---------------------------|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|--------------|
-| Name Changer | NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        | false |
-| Win Probability | WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        | false |
-| Complex Notification | ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsert   | true     | true    | 1     |                  |                | true  | DEBUG      | false        | true |
+| Label | ATARC Process Setting Name                      | ApexHelperClassName | SObject     | Event        | IsActive | IsAsync | Order | DependsOnSuccess | DependsOnFailure | Debug | DebugLevel | breakIfError | Isolate | Override Loop Limit | LoopLimit
+|---------------------------|---------------------------|---------------------|-------------|--------------|----------|---------|-------|------------------|----------------|-------|------------|--------------|--------------|--------------|--------------|
+| Name Changer | NameChanger1.0            | NameChanger         | Opportunity | BeforeInsert | true     | false   | 1     |                  |                | true  | DEBUG      | false        | false | false | 1 |
+| Win Probability | WinProbabilityCalc        | ProCalculator       | Opportunity | BeforeInsert | true     | false   | 2     | NameChanger1.0   |                | true  | DEBUG      | false        | false | false | 1|
+| Complex Notification | ComplexNotificationCenter | ComplexNotifyier    | Opportunity | AfterInsert   | true     | true    | 1     |                  |                | true  | DEBUG      | false        | true | false | 1|
 
 #### Custom Metadata Type Fields Reference
 
