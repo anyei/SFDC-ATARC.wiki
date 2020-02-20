@@ -17,25 +17,30 @@ The following is a list of general rules developers should follow:
 * Http Callouts
 * Chatter Posts
 * Email Notifications
+* Any type of notifications
+* Any type of actions that could trigger anything in an external system
 
 #### DO
 * Record validations (addError calls)
-* Assign value to a record's field.
+* Assign value to a record's field (field updates)
 
 
 ### 2- After Events
 
 #### DON'T 
-* Record validations, the ideal is that processes attached to "before" events handle the validations (add error calls wont work if "async" feature is set using atarc framework ). 
+* Record validations when using "async" feature, the ideal is that processes attached to "before" events handle the validations (add error calls wont work if "async" feature is set using atarc framework ). 
+* Field updates (this actually throws an error) 
 
 
 #### DO
-* Record validation only when not using "async" feature
-* Submit approval process only when not using "async" feature (if you want the users to see any approval process error). If you dont care if when submitting a record for approval you get validation errors then you can make the process async.
-* DML Statements (insert, update, delete) "async" feature.
+* Record validation only when not using "async" feature if it is extremely necessary.
+* Submit approval process only when not using "async" feature if you want the users to see any approval process error. If you don't care if when submitting a record for approval you get validation errors then you can make the process async to submit the approval process.
+* DML Statements (insert, update, delete) always ideally with "async" feature.
 * Http callouts ideally with "async" feature.
 * Chatter post ideally with "async" feature.
 * Email notifications ideally with "async" feature.
+* Any type of notifications ideally with "async" feature
+* Any type of actions that could trigger anything in an external system ideally with "async" feature.
 
 
 # ATARC IMPLEMENTATION BEST PRACTICES
@@ -70,13 +75,14 @@ trigger ATARCOpportunityTrigger on Opportunity (before insert, before update, be
 
 
 ### Atarc Processes
-* Atarc Process (apex class extending the AsyncTriggerArc.AsyncTriggerArcFEAProcessBase or AsyncTriggerArc.AsyncTriggerArcProcessBase  abstract classes) should be focus on a single responsability.
+* Atarc Process (apex class extending the AsyncTriggerArc.AsyncTriggerArcFEAProcessBase or AsyncTriggerArc.AsyncTriggerArcProcessBase  abstract classes) should be focus on a single responsibility. This way you will be able to have full control over any feature (let's say an atarc process that sends email notification can be easily turn off if we want to turn off the notifcation temporarily without worrying about other stuff that could be in the code).
 
-* Use atarc's trigger context variable in order to access the records being processed and more triggers variable.
+* Use atarc's trigger context variable always in order to access the records being processed and more triggers variable.
 
-* Use atarc's trigger context **debug** method to print to the debug log. 
+* Use atarc's trigger context **debug** method always to print to the debug log. 
 
 ```java
+//using FEA pattern base class, this can also be done using the regular base class
 public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerArcFEAProcessBase {
     
     Set<id> oppties = new Set<id>();
@@ -106,7 +112,7 @@ public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerAr
 
 }
 ```
-* Use AsyncTriggerArc.debug from helpers classes whenever is needed to try to write to the debug log from outside. this will behave as triggerContext.debug.
+* Use AsyncTriggerArc.debug from helpers classes whenever is needed to try to write to the debug log from outside. this will behave as triggerContext.debug. This means that if this helper is called from an atarc process, the debug flag from the process can control the output to the debug log.
 
 ```java
 public class DummyHelper {
@@ -118,9 +124,10 @@ public class DummyHelper {
 }
 ```
 
-* Call **setFailed** method if the result of the atarc process is not the expected within the **execute** method.
+* If you want to make sure an atarc process has ben executed successfully before running another process, call **setFailed** method if the result of the atarc process is not the expected within the **execute** method. 
 
 ```java
+//FEA pattern base class, this can be done using the regular base class as well
 public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerArcFEAProcessBase {
     
     Set<id> oppties = new Set<id>();
@@ -151,7 +158,8 @@ public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerAr
 
 }
 
-* When using async processes avoid going behond 4 level of async chaining since salesforce has a hard limit of 5 async depth.
+* When using async processes avoid going beyond 4 level of async (queueable) chaining since salesforce has a hard limit of 5 async depth, the sixth attempt of depth will throw an error.
+
 ```
 
 
