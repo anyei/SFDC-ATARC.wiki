@@ -158,10 +158,8 @@ public class OpptyScoreCalculationProcess extends AsyncTriggerArc.AsyncTriggerAr
 
 }
 
-* When using async processes avoid going beyond 4 level of async (queueable) chaining since salesforce has a hard limit of 5 async depth, the sixth attempt of depth will throw an error.
-
 ```
-
+* When using async processes avoid going beyond 4 level of async (queueable) chaining since salesforce has a hard limit of 5 async depth, the sixth attempt of depth will throw an error.
 
 
 
