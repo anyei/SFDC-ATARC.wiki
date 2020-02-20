@@ -128,7 +128,7 @@ public class UpdateRenewalDate extends AsyncTriggerArc.AsyncTriggerArcFEAProcess
 }
 ```
 
-* The following is the test class for the class above, we still have a setup method to create a custom setting record for the global configurations and an opportunity record with the desired field values, and it has a test method to run the specific test case desired, but before doing the dml transaction this time we are making sure that the "settings" engine's instance variable is populated with a list of custom metadata type which has the fields setup accordingly,:
+* The following is the test class for the class above, we still have a setup method to create a custom setting record for the global configurations and an opportunity record with the desired field values, and it has a test method to run the specific test case desired, but before doing the dml transaction this time we are making sure that the "settings" engine's static variable is populated with a list of custom metadata type which has the fields setup accordingly,:
 
 ```java
 
