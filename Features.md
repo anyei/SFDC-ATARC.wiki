@@ -29,7 +29,7 @@ Or even further, doing the exact opposite. Process A ran successfully we can spe
 
 Yes, you are reading correct. In the old days where you had all the logic inside a trigger, if you do specific process producing an output you could use that output further in the trigger logic. Not only you could pass outputs between processes (Process A returns an output and process B use it) for synchronous operations but also you can do it for async (queueble) operations.
 
-### Control over processes running than once
+### Control over process recursion (running more than once per transaction)
 If by any reason a transaction has to run triggers two times or more, you can control if your atarc processes should also be executed this many times.
 Using the ATARC Global Setting custom setting you can define a default number of times a atarc processes should be executed in such scenario. Also, at each individual process level you can override this when the "Override Loop Limit" field is true specifying the value in the "LoopLimit" field from the "ATARC Process Settings" custom metadata type. Lastly, each process from the code itself are also able to do this by setting the trigger context's LoopLimit variable. 
 
