@@ -141,7 +141,7 @@ If false and "IsAsync" is also true, the queueable transaction will be shared wi
 transaction begins>>----execute process 1------enqueue process 2------<<transaction ends
                                                        .
                                                        .
-                                            queueable transaction beings-----execute process 2-------execute process 3----execute process 4-----queueable transaction ends
+                                            queueable transaction beings-----execute process 2-------queueable transaction ends
 
 ``` 
 
