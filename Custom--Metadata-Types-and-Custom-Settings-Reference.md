@@ -141,7 +141,7 @@ If false and "IsAsync" is also true, the queueable transaction will be shared wi
 transaction begins>>----execute process 1------enqueue process 2------<<transaction ends
                                                        .
                                                        .
-                                            queueable transaction beings-----execute process 2-------queueable transaction ends
+                                            queueable transaction beings-----execute process 2------execute process3-------queueable transaction ends
 
 ``` 
 
@@ -160,6 +160,23 @@ transaction begins>>----enqueue process 1-------<<transaction ends
                                                                                                                                    queable transaction begins------execute process 3------queable transaction ends 
 ``` 
 *Keep in mind, as of now, salesforce only permits 5 level of chaining (depth), it will throw an error when you try to enqueue the level 6. Try to **avoid** chaining more than 4 async processes to keep it safe.*
+
+*Keep in mind also, as of now, salesforce only permits 1 queueable to be enqueued from a queueable execution context. As example, if you were to execute three or more async processes, in which the first one has the isolate configuration not checked, but the rest as isolate configuration checked so that it looks like the following:
+
+```java
+synchronous transaction begins>>----enqueue process 1-------<<sychronous transaction ends
+                               .
+                               .
+                         queueable transaction beings-----execute process 1---------enqueue process 2------------------------------------------------------------------------enqueue process 3-----------------------queueable transaction ends
+                                                                                       .                                                                                         .
+                                                                                       .                                                                                         .
+                                                                                queueable transaction begins-----execute process 2------queueable transaction ends               .
+                                                                                                                                                                          queueable transaction begins-------- execute process 3-------queueable transaction ends
+
+``` 
+The process 2 will be successfully enqueued so that it is executed with its own isolated execution queueable transaction, however, the process 3 will not be executed with its own queueable transaction, rather process 1 and process 3 will share the queueable transaction. 
+
+This is due to the hard limit on salesforce previously described so ATARC engine will not allow this particular scenario and it will do as explained previously. 
 
 ##### Override Loop Limit
 
