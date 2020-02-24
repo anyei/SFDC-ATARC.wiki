@@ -159,7 +159,7 @@ transaction begins>>----enqueue process 1-------<<transaction ends
                                                                                                                                              .                                                                             
                                                                                                                                    queable transaction begins------execute process 3------queable transaction ends 
 ``` 
-*Keep in mind, as of now, salesforce only permits 5 level of chaining (depth), it will throw an error when you try to enqueue the level 6. Try to avoid chaining more than 4 async processes to keep it safe.*
+*Keep in mind, as of now, salesforce only permits 5 level of chaining (depth), it will throw an error when you try to enqueue the level 6. Try to **avoid** chaining more than 4 async processes to keep it safe.*
 
 ##### Override Loop Limit
 
