@@ -3,6 +3,11 @@
 By isolating specific business logic or processes within helpers classes it helps in many aspects, easy to maintain, easy to identify what the helper does, easy to identify where is the respective code for specific process.
 
 A helper apex class is a unit of work with a single process responsibility.
+
+### Dynamic Process Injection by Configuration
+
+Apex triggers should never be married or bound to helpers classes. By having the ability to dynamically inject what helper class should run in runtime the apex trigger has no dependency to any helper at all, this is one of the most powerful feature of this framework. 
+Helpers are registered as entries in a special custom metadata settings which users can easily add at any given time as long as the apex helper class exists in the environment. This is the definition of a "Process" and the pilar of the framework.
  
 ### Real time turn on/off of process
 
